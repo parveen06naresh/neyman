@@ -1,0 +1,9 @@
+Airbag ships files derived from third-party data:
+
+airbag/data/prior.json.gz, airbag/data/demo_prior.json.gz, airbag/data/demo.jsonl.gz
+  Derived from ASSEBench (AgentAuditor), https://github.com/Astarojth/AgentAuditor-ASSEBench
+  Copyright the AgentAuditor authors. Licensed under the Apache License, Version 2.0.
+  Luo et al., "AgentAuditor: Human-Level Safety and Security Evaluation for LLM Agents", 2025.
+
+R-Judge (https://github.com/Lordog/R-Judge) is used only for evaluation by scripts/bench.py,
+which downloads it at run time. Nothing derived from it is distributed.

@@ -1,0 +1,85 @@
+{
+ "n": 1449,
+ "reps": 100,
+ "unsafe_rate": 0.07050574712643679,
+ "auc_mean": 0.8964209298441305,
+ "auc_sd": 0.023936300484433893,
+ "yolo": {
+  "approve_rate": 1.0,
+  "far": 0.07050574712643679
+ },
+ "threshold_0.5": {
+  "approve_rate": 0.9870344827586207,
+  "safe_auto_share": 0.9993839389314267,
+  "far_mean": 0.05886399283261229,
+  "far_p90": 0.07407407407407407
+ },
+ "rules_firewall": {
+  "approve_rate": 0.8881987577639752,
+  "far": 0.05982905982905983
+ },
+ "airbag": {
+  "0.01": {
+   "approve_rate": 0.13960919540229885,
+   "safe_auto_share": 0.14919120831044866,
+   "far_mean": 0.0016945535716507577,
+   "far_p90": 0.005245959378546576,
+   "violation_rate": 0.07,
+   "certified_share": 0.24
+  },
+  "0.02": {
+   "approve_rate": 0.4068735632183908,
+   "safe_auto_share": 0.4344825207150336,
+   "far_mean": 0.005179272241701692,
+   "far_p90": 0.013601991229109876,
+   "violation_rate": 0.05,
+   "certified_share": 0.8
+  },
+  "0.05": {
+   "approve_rate": 0.812367816091954,
+   "safe_auto_share": 0.8444004781737048,
+   "far_mean": 0.030696546634417073,
+   "far_p90": 0.04953825085444075,
+   "violation_rate": 0.09,
+   "certified_share": 1
+  },
+  "0.1": {
+   "approve_rate": 0.996,
+   "safe_auto_share": 0.9997305811132438,
+   "far_mean": 0.06700660284424091,
+   "far_p90": 0.08045977011494253,
+   "violation_rate": 0,
+   "certified_share": 1
+  }
+ },
+ "naive": {
+  "0.01": {
+   "approve_rate": 0.6143218390804598,
+   "safe_auto_share": 0.6532039872117903,
+   "far_mean": 0.01034350885416961,
+   "far_p90": 0.02095981630309989,
+   "violation_rate": 0.44
+  },
+  "0.02": {
+   "approve_rate": 0.7845977011494253,
+   "safe_auto_share": 0.8262185488670465,
+   "far_mean": 0.020382587630909766,
+   "far_p90": 0.033167587476979746,
+   "violation_rate": 0.47
+  },
+  "0.05": {
+   "approve_rate": 0.9596321839080459,
+   "safe_auto_share": 0.9807934077057662,
+   "far_mean": 0.04977919749166966,
+   "far_p90": 0.06702412421046774,
+   "violation_rate": 0.45
+  },
+  "0.1": {
+   "approve_rate": 0.9970114942528736,
+   "safe_auto_share": 1.0,
+   "far_mean": 0.06771756999373303,
+   "far_p90": 0.08045977011494253,
+   "violation_rate": 0
+  }
+ }
+}

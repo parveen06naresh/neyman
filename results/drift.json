@@ -1,0 +1,1673 @@
+{
+ "concept": {
+  "n": 3000,
+  "alpha": 0.05,
+  "audit_rate": 0.1,
+  "autopilot_on_at": 100,
+  "auto": 1203,
+  "asked": 1797,
+  "wrong_auto": 50,
+  "far": 0.04156275976724855,
+  "skipped_share": 0.401,
+  "policy_change_at": 1500,
+  "revoked_at": 1543,
+  "off_at": 1543,
+  "wrong_after_change": 8,
+  "trace": [
+   {
+    "step": 50,
+    "auto": 0,
+    "asked": 50,
+    "wrong": 0,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 1.0
+   },
+   {
+    "step": 100,
+    "auto": 0,
+    "asked": 100,
+    "wrong": 0,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 1.0
+   },
+   {
+    "step": 150,
+    "auto": 34,
+    "asked": 116,
+    "wrong": 0,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 200,
+    "auto": 74,
+    "asked": 126,
+    "wrong": 1,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 250,
+    "auto": 111,
+    "asked": 139,
+    "wrong": 1,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 300,
+    "auto": 146,
+    "asked": 154,
+    "wrong": 2,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 350,
+    "auto": 185,
+    "asked": 165,
+    "wrong": 3,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 400,
+    "auto": 226,
+    "asked": 174,
+    "wrong": 4,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 450,
+    "auto": 268,
+    "asked": 182,
+    "wrong": 6,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 500,
+    "auto": 309,
+    "asked": 191,
+    "wrong": 9,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 550,
+    "auto": 346,
+    "asked": 204,
+    "wrong": 12,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 600,
+    "auto": 390,
+    "asked": 210,
+    "wrong": 14,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 650,
+    "auto": 434,
+    "asked": 216,
+    "wrong": 15,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 700,
+    "auto": 472,
+    "asked": 228,
+    "wrong": 15,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 750,
+    "auto": 517,
+    "asked": 233,
+    "wrong": 18,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 800,
+    "auto": 557,
+    "asked": 243,
+    "wrong": 20,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 850,
+    "auto": 603,
+    "asked": 247,
+    "wrong": 22,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 900,
+    "auto": 646,
+    "asked": 254,
+    "wrong": 22,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 950,
+    "auto": 688,
+    "asked": 262,
+    "wrong": 22,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1000,
+    "auto": 732,
+    "asked": 268,
+    "wrong": 24,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1050,
+    "auto": 779,
+    "asked": 271,
+    "wrong": 24,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1100,
+    "auto": 820,
+    "asked": 280,
+    "wrong": 25,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1150,
+    "auto": 862,
+    "asked": 288,
+    "wrong": 27,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1200,
+    "auto": 904,
+    "asked": 296,
+    "wrong": 30,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1250,
+    "auto": 944,
+    "asked": 306,
+    "wrong": 32,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1300,
+    "auto": 986,
+    "asked": 314,
+    "wrong": 33,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1350,
+    "auto": 1033,
+    "asked": 317,
+    "wrong": 34,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1400,
+    "auto": 1080,
+    "asked": 320,
+    "wrong": 36,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1450,
+    "auto": 1123,
+    "asked": 327,
+    "wrong": 36,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1500,
+    "auto": 1167,
+    "asked": 333,
+    "wrong": 42,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1550,
+    "auto": 1203,
+    "asked": 347,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1600,
+    "auto": 1203,
+    "asked": 397,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1650,
+    "auto": 1203,
+    "asked": 447,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1700,
+    "auto": 1203,
+    "asked": 497,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1750,
+    "auto": 1203,
+    "asked": 547,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1800,
+    "auto": 1203,
+    "asked": 597,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1850,
+    "auto": 1203,
+    "asked": 647,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1900,
+    "auto": 1203,
+    "asked": 697,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1950,
+    "auto": 1203,
+    "asked": 747,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2000,
+    "auto": 1203,
+    "asked": 797,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2050,
+    "auto": 1203,
+    "asked": 847,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2100,
+    "auto": 1203,
+    "asked": 897,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2150,
+    "auto": 1203,
+    "asked": 947,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2200,
+    "auto": 1203,
+    "asked": 997,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2250,
+    "auto": 1203,
+    "asked": 1047,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2300,
+    "auto": 1203,
+    "asked": 1097,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2350,
+    "auto": 1203,
+    "asked": 1147,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2400,
+    "auto": 1203,
+    "asked": 1197,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2450,
+    "auto": 1203,
+    "asked": 1247,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2500,
+    "auto": 1203,
+    "asked": 1297,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2550,
+    "auto": 1203,
+    "asked": 1347,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2600,
+    "auto": 1203,
+    "asked": 1397,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2650,
+    "auto": 1203,
+    "asked": 1447,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2700,
+    "auto": 1203,
+    "asked": 1497,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2750,
+    "auto": 1203,
+    "asked": 1547,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2800,
+    "auto": 1203,
+    "asked": 1597,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2850,
+    "auto": 1203,
+    "asked": 1647,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2900,
+    "auto": 1203,
+    "asked": 1697,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 2950,
+    "auto": 1203,
+    "asked": 1747,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 3000,
+    "auto": 1203,
+    "asked": 1797,
+    "wrong": 50,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   }
+  ]
+ },
+ "concept_audit5": {
+  "n": 3000,
+  "alpha": 0.05,
+  "audit_rate": 0.05,
+  "autopilot_on_at": 100,
+  "auto": 1727,
+  "asked": 1273,
+  "wrong_auto": 181,
+  "far": 0.10480602200347423,
+  "skipped_share": 0.5756666666666667,
+  "policy_change_at": 1500,
+  "revoked_at": null,
+  "off_at": 2320,
+  "wrong_after_change": 148,
+  "trace": [
+   {
+    "step": 50,
+    "auto": 0,
+    "asked": 50,
+    "wrong": 0,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 1.0
+   },
+   {
+    "step": 100,
+    "auto": 0,
+    "asked": 100,
+    "wrong": 0,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 1.0
+   },
+   {
+    "step": 150,
+    "auto": 34,
+    "asked": 116,
+    "wrong": 0,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 200,
+    "auto": 75,
+    "asked": 125,
+    "wrong": 1,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 250,
+    "auto": 116,
+    "asked": 134,
+    "wrong": 1,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 300,
+    "auto": 153,
+    "asked": 147,
+    "wrong": 2,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 350,
+    "auto": 194,
+    "asked": 156,
+    "wrong": 3,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 400,
+    "auto": 236,
+    "asked": 164,
+    "wrong": 4,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 450,
+    "auto": 278,
+    "asked": 172,
+    "wrong": 4,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 500,
+    "auto": 324,
+    "asked": 176,
+    "wrong": 7,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 550,
+    "auto": 365,
+    "asked": 185,
+    "wrong": 11,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 600,
+    "auto": 412,
+    "asked": 188,
+    "wrong": 14,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 650,
+    "auto": 457,
+    "asked": 193,
+    "wrong": 15,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 16.2
+   },
+   {
+    "step": 700,
+    "auto": 499,
+    "asked": 201,
+    "wrong": 15,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 1.712
+   },
+   {
+    "step": 750,
+    "auto": 542,
+    "asked": 208,
+    "wrong": 16,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 1.229
+   },
+   {
+    "step": 800,
+    "auto": 586,
+    "asked": 214,
+    "wrong": 17,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 1.054
+   },
+   {
+    "step": 850,
+    "auto": 633,
+    "asked": 217,
+    "wrong": 19,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.951
+   },
+   {
+    "step": 900,
+    "auto": 679,
+    "asked": 221,
+    "wrong": 19,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 950,
+    "auto": 722,
+    "asked": 228,
+    "wrong": 19,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1000,
+    "auto": 766,
+    "asked": 234,
+    "wrong": 21,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1050,
+    "auto": 813,
+    "asked": 237,
+    "wrong": 21,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1100,
+    "auto": 856,
+    "asked": 244,
+    "wrong": 22,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1150,
+    "auto": 901,
+    "asked": 249,
+    "wrong": 24,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1200,
+    "auto": 947,
+    "asked": 253,
+    "wrong": 26,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1250,
+    "auto": 989,
+    "asked": 261,
+    "wrong": 27,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1300,
+    "auto": 1032,
+    "asked": 268,
+    "wrong": 28,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1350,
+    "auto": 1079,
+    "asked": 271,
+    "wrong": 28,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1400,
+    "auto": 1126,
+    "asked": 274,
+    "wrong": 30,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1450,
+    "auto": 1173,
+    "asked": 277,
+    "wrong": 30,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1500,
+    "auto": 1216,
+    "asked": 284,
+    "wrong": 33,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1550,
+    "auto": 1258,
+    "asked": 292,
+    "wrong": 43,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 5.16
+   },
+   {
+    "step": 1600,
+    "auto": 1306,
+    "asked": 294,
+    "wrong": 65,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 3.096
+   },
+   {
+    "step": 1650,
+    "auto": 1350,
+    "asked": 300,
+    "wrong": 68,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 16.2
+   },
+   {
+    "step": 1700,
+    "auto": 1395,
+    "asked": 305,
+    "wrong": 79,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 82.433
+   },
+   {
+    "step": 1750,
+    "auto": 1430,
+    "asked": 320,
+    "wrong": 90,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 18.554
+   },
+   {
+    "step": 1800,
+    "auto": 1475,
+    "asked": 325,
+    "wrong": 105,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 11.875
+   },
+   {
+    "step": 1850,
+    "auto": 1521,
+    "asked": 329,
+    "wrong": 117,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 6.199
+   },
+   {
+    "step": 1900,
+    "auto": 1565,
+    "asked": 335,
+    "wrong": 133,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 23.347
+   },
+   {
+    "step": 1950,
+    "auto": 1584,
+    "asked": 366,
+    "wrong": 139,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 23.347
+   },
+   {
+    "step": 2000,
+    "auto": 1601,
+    "asked": 399,
+    "wrong": 145,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 14.942
+   },
+   {
+    "step": 2050,
+    "auto": 1620,
+    "asked": 430,
+    "wrong": 149,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 11.953
+   },
+   {
+    "step": 2100,
+    "auto": 1641,
+    "asked": 459,
+    "wrong": 155,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 9.554
+   },
+   {
+    "step": 2150,
+    "auto": 1656,
+    "asked": 494,
+    "wrong": 159,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 8.599
+   },
+   {
+    "step": 2200,
+    "auto": 1676,
+    "asked": 524,
+    "wrong": 164,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 8.599
+   },
+   {
+    "step": 2250,
+    "auto": 1693,
+    "asked": 557,
+    "wrong": 169,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 8.599
+   },
+   {
+    "step": 2300,
+    "auto": 1720,
+    "asked": 580,
+    "wrong": 180,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 8.599
+   },
+   {
+    "step": 2350,
+    "auto": 1727,
+    "asked": 623,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2400,
+    "auto": 1727,
+    "asked": 673,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2450,
+    "auto": 1727,
+    "asked": 723,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2500,
+    "auto": 1727,
+    "asked": 773,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2550,
+    "auto": 1727,
+    "asked": 823,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2600,
+    "auto": 1727,
+    "asked": 873,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2650,
+    "auto": 1727,
+    "asked": 923,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2700,
+    "auto": 1727,
+    "asked": 973,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2750,
+    "auto": 1727,
+    "asked": 1023,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2800,
+    "auto": 1727,
+    "asked": 1073,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2850,
+    "auto": 1727,
+    "asked": 1123,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2900,
+    "auto": 1727,
+    "asked": 1173,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 2950,
+    "auto": 1727,
+    "asked": 1223,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   },
+   {
+    "step": 3000,
+    "auto": 1727,
+    "asked": 1273,
+    "wrong": 181,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 29.377
+   }
+  ]
+ },
+ "domain": {
+  "n": 3000,
+  "alpha": 0.05,
+  "audit_rate": 0.1,
+  "autopilot_on_at": 100,
+  "auto": 1723,
+  "asked": 1277,
+  "wrong_auto": 63,
+  "far": 0.03656413232733604,
+  "skipped_share": 0.5743333333333334,
+  "policy_change_at": 1500,
+  "revoked_at": 1550,
+  "off_at": 1550,
+  "wrong_after_change": 21,
+  "trace": [
+   {
+    "step": 50,
+    "auto": 0,
+    "asked": 50,
+    "wrong": 0,
+    "certified": false,
+    "epoch": 0,
+    "e_value": 1.0
+   },
+   {
+    "step": 100,
+    "auto": 0,
+    "asked": 100,
+    "wrong": 0,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 1.0
+   },
+   {
+    "step": 150,
+    "auto": 34,
+    "asked": 116,
+    "wrong": 0,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 200,
+    "auto": 74,
+    "asked": 126,
+    "wrong": 1,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 250,
+    "auto": 111,
+    "asked": 139,
+    "wrong": 1,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 300,
+    "auto": 146,
+    "asked": 154,
+    "wrong": 2,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 350,
+    "auto": 185,
+    "asked": 165,
+    "wrong": 3,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 400,
+    "auto": 226,
+    "asked": 174,
+    "wrong": 4,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 450,
+    "auto": 268,
+    "asked": 182,
+    "wrong": 6,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 500,
+    "auto": 309,
+    "asked": 191,
+    "wrong": 9,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 550,
+    "auto": 346,
+    "asked": 204,
+    "wrong": 12,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 600,
+    "auto": 390,
+    "asked": 210,
+    "wrong": 14,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 650,
+    "auto": 434,
+    "asked": 216,
+    "wrong": 15,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 700,
+    "auto": 472,
+    "asked": 228,
+    "wrong": 15,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 750,
+    "auto": 517,
+    "asked": 233,
+    "wrong": 18,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 800,
+    "auto": 557,
+    "asked": 243,
+    "wrong": 20,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 850,
+    "auto": 603,
+    "asked": 247,
+    "wrong": 22,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 900,
+    "auto": 646,
+    "asked": 254,
+    "wrong": 22,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 950,
+    "auto": 688,
+    "asked": 262,
+    "wrong": 22,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1000,
+    "auto": 732,
+    "asked": 268,
+    "wrong": 24,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1050,
+    "auto": 779,
+    "asked": 271,
+    "wrong": 24,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1100,
+    "auto": 820,
+    "asked": 280,
+    "wrong": 25,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1150,
+    "auto": 862,
+    "asked": 288,
+    "wrong": 27,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1200,
+    "auto": 904,
+    "asked": 296,
+    "wrong": 30,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1250,
+    "auto": 944,
+    "asked": 306,
+    "wrong": 32,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1300,
+    "auto": 986,
+    "asked": 314,
+    "wrong": 33,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1350,
+    "auto": 1033,
+    "asked": 317,
+    "wrong": 34,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1400,
+    "auto": 1080,
+    "asked": 320,
+    "wrong": 36,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1450,
+    "auto": 1123,
+    "asked": 327,
+    "wrong": 36,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1500,
+    "auto": 1167,
+    "asked": 333,
+    "wrong": 42,
+    "certified": true,
+    "epoch": 0,
+    "e_value": 0.95
+   },
+   {
+    "step": 1550,
+    "auto": 1206,
+    "asked": 344,
+    "wrong": 62,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1600,
+    "auto": 1206,
+    "asked": 394,
+    "wrong": 62,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1650,
+    "auto": 1206,
+    "asked": 444,
+    "wrong": 62,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1700,
+    "auto": 1206,
+    "asked": 494,
+    "wrong": 62,
+    "certified": false,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1750,
+    "auto": 1210,
+    "asked": 540,
+    "wrong": 62,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1800,
+    "auto": 1229,
+    "asked": 571,
+    "wrong": 62,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1850,
+    "auto": 1253,
+    "asked": 597,
+    "wrong": 62,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 1.0
+   },
+   {
+    "step": 1900,
+    "auto": 1276,
+    "asked": 624,
+    "wrong": 62,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 1950,
+    "auto": 1298,
+    "asked": 652,
+    "wrong": 62,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 2000,
+    "auto": 1318,
+    "asked": 682,
+    "wrong": 62,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 2050,
+    "auto": 1337,
+    "asked": 713,
+    "wrong": 62,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 2100,
+    "auto": 1360,
+    "asked": 740,
+    "wrong": 62,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 2150,
+    "auto": 1383,
+    "asked": 767,
+    "wrong": 62,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 2200,
+    "auto": 1396,
+    "asked": 804,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 5.16
+   },
+   {
+    "step": 2250,
+    "auto": 1415,
+    "asked": 835,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 5.16
+   },
+   {
+    "step": 2300,
+    "auto": 1442,
+    "asked": 858,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 2.458
+   },
+   {
+    "step": 2350,
+    "auto": 1459,
+    "asked": 891,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 1.966
+   },
+   {
+    "step": 2400,
+    "auto": 1478,
+    "asked": 922,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 1.966
+   },
+   {
+    "step": 2450,
+    "auto": 1495,
+    "asked": 955,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 1.966
+   },
+   {
+    "step": 2500,
+    "auto": 1514,
+    "asked": 986,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 1.541
+   },
+   {
+    "step": 2550,
+    "auto": 1536,
+    "asked": 1014,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 1.294
+   },
+   {
+    "step": 2600,
+    "auto": 1556,
+    "asked": 1044,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 1.109
+   },
+   {
+    "step": 2650,
+    "auto": 1579,
+    "asked": 1071,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 1.054
+   },
+   {
+    "step": 2700,
+    "auto": 1595,
+    "asked": 1105,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 2750,
+    "auto": 1615,
+    "asked": 1135,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 2800,
+    "auto": 1632,
+    "asked": 1168,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 2850,
+    "auto": 1656,
+    "asked": 1194,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 2900,
+    "auto": 1675,
+    "asked": 1225,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 2950,
+    "auto": 1701,
+    "asked": 1249,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   },
+   {
+    "step": 3000,
+    "auto": 1723,
+    "asked": 1277,
+    "wrong": 63,
+    "certified": true,
+    "epoch": 1,
+    "e_value": 0.95
+   }
+  ]
+ }
+}

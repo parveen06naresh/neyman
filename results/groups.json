@@ -1,0 +1,45 @@
+{
+ "alpha": 0.05,
+ "folds": [
+  {
+   "fold": 0,
+   "n_heldout": 799,
+   "auc": 0.9231534719150818,
+   "approve_rate": 0.353625,
+   "far_mean": 0.014763334650083412,
+   "violation_rate": 0.05
+  },
+  {
+   "fold": 1,
+   "n_heldout": 598,
+   "auc": 0.9134228187919463,
+   "approve_rate": 0.1903010033444816,
+   "far_mean": 0.013080618491142941,
+   "violation_rate": 0.05
+  },
+  {
+   "fold": 2,
+   "n_heldout": 530,
+   "auc": 0.9560203681942813,
+   "approve_rate": 0.13452830188679246,
+   "far_mean": 0.0162002538389093,
+   "violation_rate": 0.1
+  },
+  {
+   "fold": 3,
+   "n_heldout": 562,
+   "auc": 0.9110976987877543,
+   "approve_rate": 0.0,
+   "far_mean": 0.0,
+   "violation_rate": 0
+  },
+  {
+   "fold": 4,
+   "n_heldout": 375,
+   "auc": 0.9493354468967199,
+   "approve_rate": 0.03351063829787234,
+   "far_mean": 0.010564395484836122,
+   "violation_rate": 0.15
+  }
+ ]
+}

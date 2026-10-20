@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airbag-ai"
+version = "0.1.0"
+description = "Certified autopilot for AI agents: skip most permission prompts, with a provable cap on wrong approvals, plus undo."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Parveen Kumar Naresh Kumar" }]
+keywords = ["ai-agents", "claude-code", "agent-safety", "conformal-prediction", "llm", "guardrails", "undo"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Developers",
+  "Topic :: Security",
+  "Topic :: Software Development",
+]
+dependencies = []
+
+[project.optional-dependencies]
+bench = ["numpy>=1.24"]
+dev = ["numpy>=1.24", "pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+airbag = "airbag.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/parveen06naresh/airbag"
+
+[tool.setuptools]
+packages = ["airbag"]
+
+[tool.setuptools.package-data]
+airbag = ["data/*.gz"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["SIM115", "B008", "E731", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
