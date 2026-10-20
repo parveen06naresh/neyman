@@ -16,9 +16,9 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from scripts.bench import auc, scores_of  # noqa: E402
 from safeyolo.datasets import load_assebench, load_rjudge  # noqa: E402
 from safeyolo.train import fit_prior  # noqa: E402
+from scripts.bench import auc, scores_of  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 
