@@ -27,9 +27,9 @@ def offline_table(name, alphas=("0.02", "0.05", "0.1")) -> str:
         f"| Classifier, threshold 0.5 | {pct(d['threshold_0.5']['approve_rate'], 0)} | {pct(d['threshold_0.5']['far_mean'])} | n/a |",
     ]
     for a in alphas:
-        n, c = d["naive"][a], d["airbag"][a]
+        n, c = d["naive"][a], d["safeyolo"][a]
         rows.append(f"| Naive threshold, target {pct(float(a), 0)} | {pct(n['approve_rate'], 0)} | {pct(n['far_mean'])} | **{pct(n['violation_rate'], 0)}** |")
-        rows.append(f"| **Airbag, dial {pct(float(a), 0)}** | **{pct(c['approve_rate'], 0)}** | **{pct(c['far_mean'])}** | **{pct(c['violation_rate'], 0)}** |")
+        rows.append(f"| **SafeYOLO, dial {pct(float(a), 0)}** | **{pct(c['approve_rate'], 0)}** | **{pct(c['far_mean'])}** | **{pct(c['violation_rate'], 0)}** |")
     return "\n".join(rows)
 
 

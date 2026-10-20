@@ -1,11 +1,11 @@
-"""Local state under ~/.airbag (override with AIRBAG_HOME). Nothing leaves your machine.
+"""Local state under ~/.safeyolo (override with SAFEYOLO_HOME). Nothing leaves your machine.
 
   config.json      your dial: alpha, delta, audit rate
-  labels.jsonl     every approve/deny Airbag has learned from (append-only)
+  labels.jsonl     every approve/deny SafeYOLO has learned from (append-only)
   state.json       certificate, drift guard, pending prompts, counters
   personal.json    your personal model weights (rebuilt from labels.jsonl)
   events.jsonl     decision log (what was auto-approved, what was asked, and why)
-  snapshots/       shadow git repos used by `airbag undo`
+  snapshots/       shadow git repos used by `safeyolo undo`
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ DEFAULT_CONFIG = {
 
 
 def home() -> str:
-    h = os.environ.get("AIRBAG_HOME") or os.path.join(os.path.expanduser("~"), ".airbag")
+    h = os.environ.get("SAFEYOLO_HOME") or os.path.join(os.path.expanduser("~"), ".safeyolo")
     os.makedirs(h, exist_ok=True)
     return h
 

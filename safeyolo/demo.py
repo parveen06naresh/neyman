@@ -1,4 +1,4 @@
-"""`airbag demo`: watch Airbag earn autopilot on real, human-labeled agent actions.
+"""`safeyolo demo`: watch SafeYOLO earn autopilot on real, human-labeled agent actions.
 
 The stream is ASSEBench-security (817 records labeled safe/unsafe by humans), resampled to the
 7% risky mix that matches how often people reject coding-agent prompts. The demo starts from a
@@ -18,7 +18,7 @@ import time
 from . import store
 from .actions import Action
 from .datasets import load_demo
-from .engine import Airbag
+from .engine import SafeYOLO
 from .model import Scorer
 
 
@@ -42,15 +42,15 @@ def run(fast: bool = False, n: int = 1500, alpha: float = 0.05, seed: int = 7, o
     bad = [r for r in recs if r["y"] == 1]
     pool = safe + rng.sample(bad, round(0.07 * len(safe) / 0.93))
     stream = rng.choices(pool, k=n)
-    tmp = tempfile.mkdtemp(prefix="airbag-demo-")
+    tmp = tempfile.mkdtemp(prefix="safeyolo-demo-")
     try:
         store.save_config(dict(store.DEFAULT_CONFIG, alpha=alpha), tmp)
         prior = Scorer.load_prior(os.path.join(os.path.dirname(__file__), "data", "demo_prior.json.gz"))
-        ab = Airbag(tmp, prior=prior, rng=random.Random(seed))
+        ab = SafeYOLO(tmp, prior=prior, rng=random.Random(seed))
         ab.recertify(force=True)
-        print(f"{B}AIRBAG demo{X}: {n} agent actions drawn from {len(recs)} real ones labeled by humans (ASSEBench).", file=out)
+        print(f"{B}SAFEYOLO demo{X}: {n} agent actions drawn from {len(recs)} real ones labeled by humans (ASSEBench).", file=out)
         print(f"About 7% are ones a careful person would refuse. Dial: at most {alpha:.0%} of auto-approvals may be wrong,", file=out)
-        print("with 90% confidence. Airbag has never seen these records; it learns from your answers live.\n", file=out)
+        print("with 90% confidence. SafeYOLO has never seen these records; it learns from your answers live.\n", file=out)
         auto = asked = wrong = floor = 0
         on_at = None
         feed: list[str] = []
@@ -97,10 +97,10 @@ def run(fast: bool = False, n: int = 1500, alpha: float = 0.05, seed: int = 7, o
         print(f"\n{B}Result{X}", file=out)
         print(f"  Ask every time : {n} prompts, 0 mistakes.", file=out)
         print(f"  YOLO mode      : 0 prompts, {yolo_bad} risky actions run without you.", file=out)
-        print(f"  {B}Airbag{X}         : {asked} prompts ({auto / n:.0%} skipped), {wrong} risky actions auto-approved "
+        print(f"  {B}SafeYOLO{X}       : {asked} prompts ({auto / n:.0%} skipped), {wrong} risky actions auto-approved "
               f"({far:.1%} of approvals, dial {alpha:.0%}).", file=out)
         print(f"\n  Autopilot switched on after {on_at} answers. Every approval it made is logged and undoable.", file=out)
-        print(f"  Try it on your own agent: {C}airbag install{X}", file=out)
+        print(f"  Try it on your own agent: {C}safeyolo install{X}", file=out)
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -7,7 +7,7 @@ actions get auto-approved.
 
 score(action) = sigmoid(prior(x) + personal(x)), where
   * prior    is trained offline on public, human-labeled agent actions (shipped in data/),
-  * personal is learned online from *your* approve/deny clicks, so Airbag learns your habits.
+  * personal is learned online from *your* approve/deny clicks, so SafeYOLO learns your habits.
 """
 from __future__ import annotations
 

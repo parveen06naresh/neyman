@@ -1,4 +1,4 @@
-"""Airbag's decision loop, independent of any particular agent.
+"""SafeYOLO's decision loop, independent of any particular agent.
 
     decide(action)   -> allow (autopilot) or ask (you decide), with the reason
     record(key, ok)  -> learn from your answer
@@ -17,7 +17,7 @@ Which labels may be used where is the whole trick, so it is spelled out here:
   biased, so it only trains the model. Biased data can make the model better, never the
   certificate wrong.
 * Audits that autopilot would have approved feed the drift guard. If it fires, the epoch
-  advances, old calibration data is retired, and Airbag asks again until it re-earns trust.
+  advances, old calibration data is retired, and SafeYOLO asks again until it re-earns trust.
 """
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def _split(key: str, seq: int, calib_frac: float) -> str:
     return "calib" if u < calib_frac else "train"
 
 
-class Airbag:
+class SafeYOLO:
     def __init__(self, base: str | None = None, prior: Scorer | None = None, rng: random.Random | None = None):
         self.base = base or store.home()
         self.cfg = store.config(self.base)
@@ -111,27 +111,27 @@ class Airbag:
         flags = hard_floor(act)
         score = self.score(act)
         if not self.cfg.get("enabled", True):
-            d = Decision("ask", score, "learning", "Airbag is paused (airbag resume)", flags, act.key)
+            d = Decision("ask", score, "learning", "SafeYOLO is paused (safeyolo resume)", flags, act.key)
         elif flags:
             why = "; ".join(f.reason for f in flags[:2])
-            d = Decision("ask", score, "floor", f"Airbag always asks: this {why}.", flags, act.key)
+            d = Decision("ask", score, "floor", f"SafeYOLO always asks: this {why}.", flags, act.key)
         else:
             cert = self.certificate
             coin = self.rng.random() < self.cfg["audit_rate"]
             if not cert or not cert.active:
                 need = cert.needed if cert else None
                 d = Decision("ask", score, "learning",
-                             "Airbag is learning your habits" + (f" (about {need} more answers until autopilot)" if need else ""),
+                             "SafeYOLO is learning your habits" + (f" (about {need} more answers until autopilot)" if need else ""),
                              flags, act.key)
             elif score <= cert.threshold:
                 if coin:
-                    d = Decision("ask", score, "audit", "Airbag spot check: autopilot would approve this. Your answer keeps the certificate honest.", flags, act.key)
+                    d = Decision("ask", score, "audit", "SafeYOLO spot check: autopilot would approve this. Your answer keeps the certificate honest.", flags, act.key)
                 else:
                     d = Decision("allow", score, "autopilot",
-                                 f"Airbag autopilot (risk {score:.3f} <= {cert.threshold:.3f}; false-approval rate "
-                                 f"<= {cert.alpha:.0%} with {1 - cert.delta:.0%} confidence). Undo: airbag undo", flags, act.key)
+                                 f"SafeYOLO autopilot (risk {score:.3f} <= {cert.threshold:.3f}; false-approval rate "
+                                 f"<= {cert.alpha:.0%} with {1 - cert.delta:.0%} confidence). Undo: safeyolo undo", flags, act.key)
             else:
-                d = Decision("ask", score, "explore" if coin else "above", f"Airbag: risk {score:.2f} is above your autopilot threshold.", flags, act.key)
+                d = Decision("ask", score, "explore" if coin else "above", f"SafeYOLO: risk {score:.2f} is above your autopilot threshold.", flags, act.key)
         if register:
             self._register(act, d)
         return d
@@ -240,8 +240,8 @@ class Airbag:
         }
 
 
-def load(base: str | None = None) -> Airbag:
-    return Airbag(base)
+def load(base: str | None = None) -> SafeYOLO:
+    return SafeYOLO(base)
 
 
 def dumps(obj) -> str:

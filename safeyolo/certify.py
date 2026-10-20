@@ -1,9 +1,9 @@
 """The certificate: pick the autopilot threshold with a statistical guarantee.
 
-Airbag auto-approves an action when its risk score is <= a threshold t. The quantity users care
+SafeYOLO auto-approves an action when its risk score is <= a threshold t. The quantity users care
 about is the **false-approval rate**
 
-    FAR(t) = P(you would have said no | Airbag auto-approved it) = P(y = 1 | score <= t).
+    FAR(t) = P(you would have said no | SafeYOLO auto-approved it) = P(y = 1 | score <= t).
 
 Given a calibration set of (score, y) pairs that the model was NOT trained on, Learn-then-Test
 (Angelopoulos, Bates, Candes, Jordan, Lei 2021) picks t so that
@@ -20,7 +20,7 @@ actions are exchangeable with the calibration ones. Steps:
      controls the family-wise error at delta, so the last accepted t carries the guarantee.
 
 The grid starts at the smallest n that could ever pass: (1 - alpha)^n <= delta, i.e. you need
-about 230 approvals in a row at alpha = 1%, delta = 10%. That is the honest cold start: Airbag
+about 230 approvals in a row at alpha = 1%, delta = 10%. That is the honest cold start: SafeYOLO
 earns autonomy with evidence, and a bad scorer simply never earns it.
 
 Pure Python (math.lgamma); used on the hook path.

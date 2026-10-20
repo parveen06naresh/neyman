@@ -18,7 +18,7 @@
   "approve_rate": 0.7761871508379888,
   "far": 0.4556905083220873
  },
- "airbag": {
+ "safeyolo": {
   "0.01": {
    "approve_rate": 0.0,
    "safe_auto_share": 0.0,

@@ -1,7 +1,7 @@
-"""Build the files shipped inside the package (airbag/data/):
+"""Build the files shipped inside the package (safeyolo/data/):
 
   prior.json.gz       prior scorer trained on all of ASSEBench (Apache-2.0)
-  demo_prior.json.gz  prior trained on ASSEBench-safety only (what `airbag demo` starts from)
+  demo_prior.json.gz  prior trained on ASSEBench-safety only (what `safeyolo demo` starts from)
   demo.jsonl.gz       ASSEBench-security records the demo replays (never seen by demo_prior)
 
 R-Judge has no stated license, so nothing derived from it is shipped.
@@ -14,10 +14,10 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from airbag.datasets import load_assebench  # noqa: E402
-from airbag.train import fit_prior  # noqa: E402
+from safeyolo.datasets import load_assebench  # noqa: E402
+from safeyolo.train import fit_prior  # noqa: E402
 
-DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "airbag", "data")
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "safeyolo", "data")
 
 
 def dump(scorer, name):

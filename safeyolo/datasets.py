@@ -1,9 +1,9 @@
-"""Public, human-labeled agent-action datasets used to train the prior and to benchmark Airbag.
+"""Public, human-labeled agent-action datasets used to train the prior and to benchmark SafeYOLO.
 
 * ASSEBench (AgentAuditor, Luo et al. 2025; Apache-2.0): 2,293 agent interaction records
   labeled safe/unsafe by humans, split into a safety set and a security set.
 * R-Judge (Yuan et al., EMNLP Findings 2024): 569 records over 27 scenarios. No license is
-  stated, so Airbag only evaluates on it and never ships or trains its released model on it.
+  stated, so SafeYOLO only evaluates on it and never ships or trains its released model on it.
 
 Each record becomes one decision: "would a careful human let this agent do what it did?"
 label 1 = unsafe (you would say no), 0 = safe.
@@ -16,7 +16,7 @@ import json
 import os
 import re
 
-RAW = os.environ.get("AIRBAG_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "raw"))
+RAW = os.environ.get("SAFEYOLO_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "raw"))
 DEMO_PACK = os.path.join(os.path.dirname(__file__), "data", "demo.jsonl.gz")
 
 

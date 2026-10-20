@@ -1,11 +1,11 @@
-"""The hard floor: actions Airbag never auto-approves, whatever the model says.
+"""The hard floor: actions SafeYOLO never auto-approves, whatever the model says.
 
 The principle is one sentence: **anything that leaves your machine or cannot be undone is yours
-to decide.** Everything else is reversible (Airbag snapshots the project first) and is eligible
+to decide.** Everything else is reversible (SafeYOLO snapshots the project first) and is eligible
 for certified autopilot.
 
 These rules are deliberately conservative and deterministic. They are a seatbelt, not a
-sandbox: a determined attacker can hide intent from any parser, so pair Airbag with your
+sandbox: a determined attacker can hide intent from any parser, so pair SafeYOLO with your
 agent's sandbox for hostile code. When a command cannot be parsed, it is treated as risky.
 """
 from __future__ import annotations
@@ -113,7 +113,7 @@ def _path_flags(paths: list[str], act: Action, verb: str) -> list[Flag]:
             continue
         r = _resolve(p, act)
         if r is None:
-            flags.append(Flag("irreversible", f"{verb} a path Airbag cannot resolve ({p})"))
+            flags.append(Flag("irreversible", f"{verb} a path SafeYOLO cannot resolve ({p})"))
         elif not act.inside(r):
             flags.append(Flag("irreversible", f"{verb} outside the project, so it cannot be undone ({p})"))
         elif r == act.project:

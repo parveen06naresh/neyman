@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-from airbag.actions import Action
-from airbag.rules import hard_floor
+from safeyolo.actions import Action
+from safeyolo.rules import hard_floor
 
 PROJECT = "/work/app"
 

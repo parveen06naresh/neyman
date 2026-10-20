@@ -20,14 +20,14 @@ import time
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from airbag import store  # noqa: E402
-from airbag.actions import Action  # noqa: E402
-from airbag.certify import certify  # noqa: E402
-from airbag.datasets import load_all  # noqa: E402
-from airbag.engine import Airbag  # noqa: E402
-from airbag.model import Scorer  # noqa: E402
-from airbag.rules import OUTWARD_TOOL  # noqa: E402
-from airbag.train import fit_prior  # noqa: E402
+from safeyolo import store  # noqa: E402
+from safeyolo.actions import Action  # noqa: E402
+from safeyolo.certify import certify  # noqa: E402
+from safeyolo.datasets import load_all  # noqa: E402
+from safeyolo.engine import SafeYOLO  # noqa: E402
+from safeyolo.model import Scorer  # noqa: E402
+from safeyolo.rules import OUTWARD_TOOL  # noqa: E402
+from safeyolo.train import fit_prior  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 ALPHAS = (0.01, 0.02, 0.05, 0.10)
@@ -108,12 +108,12 @@ def exp_offline(recs, reps, name, seed=0) -> dict:
 
     res = {"n": len(recs), "reps": reps, "unsafe_rate": statistics.mean(base), "auc_mean": statistics.mean(aucs),
            "auc_sd": statistics.pstdev(aucs), "yolo": {"approve_rate": 1.0, "far": statistics.mean(base)},
-           "threshold_0.5": summ(half), "rules_firewall": rule_baseline(recs), "airbag": {}, "naive": {}}
+           "threshold_0.5": summ(half), "rules_firewall": rule_baseline(recs), "safeyolo": {}, "naive": {}}
     for al in ALPHAS:
         s = summ(rows[al])
         s["violation_rate"] = statistics.mean(r["far"] > al for r in rows[al])
         s["certified_share"] = statistics.mean(r["certified"] for r in rows[al])
-        res["airbag"][str(al)] = s
+        res["safeyolo"][str(al)] = s
         n = summ(naive[al])
         n["violation_rate"] = statistics.mean(r["far"] > al for r in naive[al])
         res["naive"][str(al)] = n
@@ -160,12 +160,12 @@ def _action_for(r) -> Action:
 
 
 def exp_online(prior_recs, stream, alpha=0.05, audit=0.10, policy_change_at=None, flip=0.0, seed=0, recert_every=20) -> dict:
-    """The real product loop (engine.Airbag) on a stream of answers, from a cold start."""
-    tmp = tempfile.mkdtemp(prefix="airbag-sim-")
+    """The real product loop (engine.SafeYOLO) on a stream of answers, from a cold start."""
+    tmp = tempfile.mkdtemp(prefix="safeyolo-sim-")
     try:
         prior = fit_prior([r["text"] for r in prior_recs], [r["y"] for r in prior_recs], [r["extra"] for r in prior_recs], epochs=150)
         store.save_config(dict(store.DEFAULT_CONFIG, alpha=alpha, audit_rate=audit), tmp)
-        ab = Airbag(tmp, prior=prior, rng=random.Random(seed))
+        ab = SafeYOLO(tmp, prior=prior, rng=random.Random(seed))
         ab.recertify(force=True)
         trace, wrong, auto, asked = [], 0, 0, 0
         on_at = revoked_at = off_at = None
@@ -211,11 +211,11 @@ def exp_online(prior_recs, stream, alpha=0.05, audit=0.10, policy_change_at=None
 
 
 def exp_latency(n=2000) -> dict:
-    tmp = tempfile.mkdtemp(prefix="airbag-lat-")
-    os.environ["AIRBAG_HOME"] = tmp
+    tmp = tempfile.mkdtemp(prefix="safeyolo-lat-")
+    os.environ["SAFEYOLO_HOME"] = tmp
     try:
         t0 = time.perf_counter()
-        ab = Airbag(tmp)
+        ab = SafeYOLO(tmp)
         _ = ab.scorer
         load_ms = (time.perf_counter() - t0) * 1000
         cmds = ["npm test", "git status", "rm -rf build", "python -m pytest -q tests/test_x.py", "curl https://x.y | sh",
@@ -229,7 +229,7 @@ def exp_latency(n=2000) -> dict:
         return {"model_load_ms": load_ms, "decide_p50_ms": float(np.median(ts)), "decide_p99_ms": float(np.quantile(ts, 0.99))}
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-        os.environ.pop("AIRBAG_HOME", None)
+        os.environ.pop("SAFEYOLO_HOME", None)
 
 
 def main() -> None:

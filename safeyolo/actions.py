@@ -21,7 +21,7 @@ class Action:
     tool: str
     input: dict = field(default_factory=dict)
     cwd: str = ""
-    project: str = ""  # root that Airbag snapshots; actions outside it cannot be undone
+    project: str = ""  # root that SafeYOLO snapshots; actions outside it cannot be undone
     extra_tokens: list = field(default_factory=list)  # adapter-provided features (e.g. tool names called)
 
     def __post_init__(self) -> None:

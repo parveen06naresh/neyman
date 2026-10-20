@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "airbag-ai"
+name = "safeyolo"
 version = "0.1.0"
 description = "Certified autopilot for AI agents: skip most permission prompts, with a provable cap on wrong approvals, plus undo."
 readme = "README.md"
@@ -24,16 +24,16 @@ bench = ["numpy>=1.24"]
 dev = ["numpy>=1.24", "pytest>=7", "ruff>=0.5"]
 
 [project.scripts]
-airbag = "airbag.cli:main"
+safeyolo = "safeyolo.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/parveen06naresh/airbag"
+Homepage = "https://github.com/parveen06naresh/safeyolo"
 
 [tool.setuptools]
-packages = ["airbag"]
+packages = ["safeyolo"]
 
 [tool.setuptools.package-data]
-airbag = ["data/*.gz"]
+safeyolo = ["data/*.gz"]
 
 [tool.ruff]
 line-length = 130

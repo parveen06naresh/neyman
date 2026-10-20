@@ -1,7 +1,7 @@
 import random
 
-from airbag.certify import certify, clopper_pearson_upper, min_n, pvalue
-from airbag.drift import DriftGuard
+from safeyolo.certify import certify, clopper_pearson_upper, min_n, pvalue
+from safeyolo.drift import DriftGuard
 
 
 def test_min_n_matches_formula():

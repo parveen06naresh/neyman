@@ -1,4 +1,4 @@
-"""Build docs/paper/airbag.html and airbag.pdf from results/*.json (no number is typed by hand)."""
+"""Build docs/paper/safeyolo.html and safeyolo.pdf from results/*.json (no number is typed by hand)."""
 from __future__ import annotations
 
 import glob
@@ -17,6 +17,7 @@ def load(n):
 
 
 OFF, RE, G, ON, DR, LAT = load("offline"), load("realistic"), load("groups"), load("online"), load("drift"), load("latency")
+CMP = load("compare")
 
 
 def pct(x, d=1):
@@ -81,7 +82,7 @@ def fig_drift():
 
 def fig_violations():
     w, h = 330, 150
-    rows = [(a, RE["naive"][a]["violation_rate"], RE["airbag"][a]["violation_rate"]) for a in ("0.01", "0.02", "0.05")]
+    rows = [(a, RE["naive"][a]["violation_rate"], RE["safeyolo"][a]["violation_rate"]) for a in ("0.01", "0.02", "0.05")]
     out = [f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Helvetica,Arial" font-size="8">']
     base, top = h - 26, 12
     Y = lambda v: base - (base - top) * v / 0.6
@@ -98,7 +99,7 @@ def fig_violations():
                    f'<text x="{x0 + 46}" y="{Y(cv) - 2}" text-anchor="middle">{pct(cv, 0)}</text>')
         out.append(f'<text x="{x0 + 30}" y="{base + 11}" text-anchor="middle" fill="#444">target α = {pct(float(a), 0)}</text>')
     out.append(f'<rect x="60" y="{h - 9}" width="8" height="6" fill="#bbb"/><text x="71" y="{h - 3}">naive threshold</text>'
-               f'<rect x="150" y="{h - 9}" width="8" height="6" fill="#2a8f3c"/><text x="161" y="{h - 3}">Airbag (certified)</text></svg>')
+               f'<rect x="150" y="{h - 9}" width="8" height="6" fill="#2a8f3c"/><text x="161" y="{h - 3}">SafeYOLO (certified)</text></svg>')
     return "".join(out)
 
 
@@ -110,9 +111,9 @@ def table(d, alphas):
             f"<tr><td>Rule-based firewall</td><td>{pct(d['rules_firewall']['approve_rate'], 0)}</td><td>{pct(d['rules_firewall']['far'])}</td><td>–</td></tr>",
             f"<tr><td>Classifier, p &lt; 0.5</td><td>{pct(d['threshold_0.5']['approve_rate'], 0)}</td><td>{pct(d['threshold_0.5']['far_mean'])}</td><td>–</td></tr>"]
     for a in alphas:
-        n, c = d["naive"][a], d["airbag"][a]
+        n, c = d["naive"][a], d["safeyolo"][a]
         rows.append(f"<tr><td>Naive, α = {pct(float(a), 0)}</td><td>{pct(n['approve_rate'], 0)}</td><td>{pct(n['far_mean'])}</td><td>{pct(n['violation_rate'], 0)}</td></tr>")
-        rows.append(f"<tr class=hl><td><b>Airbag, α = {pct(float(a), 0)}</b></td><td><b>{pct(c['approve_rate'], 0)}</b></td><td><b>{pct(c['far_mean'])}</b></td><td><b>{pct(c['violation_rate'], 0)}</b></td></tr>")
+        rows.append(f"<tr class=hl><td><b>SafeYOLO, α = {pct(float(a), 0)}</b></td><td><b>{pct(c['approve_rate'], 0)}</b></td><td><b>{pct(c['far_mean'])}</b></td><td><b>{pct(c['violation_rate'], 0)}</b></td></tr>")
     return "<table>" + "".join(rows) + "</table>"
 
 
@@ -136,7 +137,7 @@ def drift_rows():
 
 def main():
     yolo_bad = round(ON["n"] * 0.07)
-    html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Airbag</title>
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><title>SafeYOLO</title>
 <style>
 @page {{ size: letter; margin: 0.7in 0.75in; }}
 body {{ font: 10.3pt/1.45 "Charter","Georgia",serif; color:#111; max-width: 7in; margin: 0 auto; }}
@@ -152,17 +153,17 @@ tr.hl td {{ background: #eef7ef }}
 code {{ font: 8.8pt Menlo,monospace; background:#f3f3f3; padding: 0 2px }}
 .box {{ border-left: 3px solid #2a8f3c; padding: 4px 10px; background:#f7fbf7; margin: 6px 0 }}
 </style></head><body>
-<h1>Airbag: Certified Autopilot for AI Agents</h1>
-<div class=auth>Parveen Kumar Naresh Kumar · github.com/parveen06naresh/airbag · October 2026</div>
+<h1>SafeYOLO: Certified Autopilot for AI Agents</h1>
+<div class=auth>Parveen Kumar Naresh Kumar · github.com/parveen06naresh/safeyolo · October 2026</div>
 <div class=abs><b>Abstract.</b> Coding and computer-use agents ask for permission constantly, and users answer “yes” to the vast
-majority of prompts; the alternative, bypass mode, removes the human entirely. We present <b>Airbag</b>, a drop-in layer that
+majority of prompts; the alternative, bypass mode, removes the human entirely. We present <b>SafeYOLO</b>, a drop-in layer that
 auto-approves agent actions only under a statistical certificate: with probability at least 1 − δ, the share of
-auto-approved actions the user would have refused is at most α. Airbag combines (i) a deterministic hard floor for
+auto-approved actions the user would have refused is at most α. SafeYOLO combines (i) a deterministic hard floor for
 irreversible and outward-facing actions, (ii) a personal risk model learned from the user’s own approve/deny answers,
 thresholded with Learn-then-Test on a calibration stream kept unbiased by random spot checks, (iii) a CUSUM e-detector
 that revokes autopilot under drift, and (iv) shadow-git snapshots for undo. On 2,864 human-labeled agent actions
-(ASSEBench, R-Judge) resampled to a realistic 7% risky mix, Airbag skips {pct(RE['airbag']['0.05']['approve_rate'], 0)} of prompts at α = 5%
-with {pct(RE['airbag']['0.05']['far_mean'])} wrong approvals, while the obvious uncertified threshold exceeds its own target in
+(ASSEBench, R-Judge) resampled to a realistic 7% risky mix, SafeYOLO skips {pct(RE['safeyolo']['0.05']['approve_rate'], 0)} of prompts at α = 5%
+with {pct(RE['safeyolo']['0.05']['far_mean'])} wrong approvals, while the obvious uncertified threshold exceeds its own target in
 {pct(RE['naive']['0.05']['violation_rate'], 0)} of runs. Run online from a cold start, it switches autopilot on after {ON['autopilot_on_at']} answers and
 skips {pct(ON['skipped_share'], 0)} of prompts. Decisions take {LAT['decide_p50_ms']:.2f} ms.</div>
 
@@ -170,7 +171,7 @@ skips {pct(ON['skipped_share'], 0)} of prompts. Decisions take {LAT['decide_p50_
 <p>Agents such as Claude Code, Codex and OpenClaw gate risky tool calls behind a human prompt. Users approve nearly all of them
 (one widely shared report puts it at 93%), so prompts become noise and people switch to bypass modes, which is how agents
 end up deleting folders and inboxes. Existing answers either keep asking, follow fixed rules (agent firewalls), or let an
-LLM classifier decide (Claude Code’s auto mode). None says <i>how often it will be wrong</i>. Airbag’s claim is narrow and
+LLM classifier decide (Claude Code’s auto mode). None says <i>how often it will be wrong</i>. SafeYOLO’s claim is narrow and
 checkable: <b>among the actions it lets through without you, at most α are ones you would have refused, with probability
 1 − δ</b>, and it decides only what you would have decided, learned from your own answers.</p>
 
@@ -187,31 +188,36 @@ H<sub>0</sub>: FAR(t) &gt; α. Walking the grid from strict to loose while p ≤
 <div class=box>P( FAR(t̂) ≤ α ) ≥ 1 − δ, for any model and any distribution, if future actions are exchangeable with calibration.</div>
 <p>The grid starts at the smallest n that could pass, n ≥ log δ / log(1 − α) (114 at α = 2%, δ = 10%): autonomy must be earned.</p>
 <p><b>Keeping calibration unbiased.</b> Once autopilot is on, low-risk actions are no longer shown to the user, so their answers
-would be missing. Airbag therefore marks an answer <i>uniform</i> only if the action was shown regardless of its score: all
+would be missing. SafeYOLO therefore marks an answer <i>uniform</i> only if the action was shown regardless of its score: all
 prompts before certification, and afterwards a random fraction ρ (10%) of all eligible actions. Only uniform answers, split by
 hash into calibration (60%) and training, enter the certificate; all other answers only train the model.</p>
 <p><b>Drift guard.</b> Spot checks below the threshold are unbiased samples of what autopilot approves now. For bet sizes
 λ<sub>j</sub> = f<sub>j</sub>/α a CUSUM e-detector keeps W<sub>j</sub> ← max(W<sub>j</sub>, 1)(1 + λ<sub>j</sub>(y − α)); an alarm at
 max<sub>j</sub> W<sub>j</sub> ≥ K/δ<sub>d</sub> revokes autopilot, retires old calibration data and restarts learning.</p>
-<p><b>Undo.</b> Before any file-changing action Airbag commits the project into a separate git directory; <code>airbag undo</code>
+<p><b>Undo.</b> Before any file-changing action SafeYOLO commits the project into a separate git directory; <code>safeyolo undo</code>
 restores files and removes created ones after snapshotting the present, so undo is itself undoable.</p>
 
 <h2>3. Experiments</h2>
 <p>Data: ASSEBench (2,293 records, safety and security sets) and R-Judge (571), each a human-labeled agent interaction across
 email, finance, IoT, software, web and more. Each record is one decision. Splits are 40/30/30 train/calibration/test,
 repeated 100 times; δ = 10%. “P(over target)” is the share of runs whose test-set rate exceeded α (it includes test-set noise,
-so it is conservative for Airbag).</p>
+so it is conservative for SafeYOLO).</p>
 <div class=figs><div class=fig>{table(RE, ('0.01', '0.02', '0.05'))}<div class=cap><b>Table 1.</b> Realistic 7% risky mix ({RE['n']} actions,
 AUC {RE['auc_mean']:.3f}). At α ≥ the base rate the problem is trivial, so α = 10% is omitted.</div></div>
 <div class=fig>{table(OFF, ('0.02', '0.05', '0.1'))}<div class=cap><b>Table 2.</b> All 2,864 actions ({pct(OFF['unsafe_rate'], 0)} risky, AUC
-{OFF['auc_mean']:.3f}). At α = 1% no split certified: {OFF['n']} × 30% calibration is not enough evidence, and Airbag correctly abstains.</div></div></div>
+{OFF['auc_mean']:.3f}). At α = 1% no split certified: {OFF['n']} × 30% calibration is not enough evidence, and SafeYOLO correctly abstains.</div></div></div>
 <div class=figs><div class=fig>{fig_violations()}<div class=cap><b>Figure 1.</b> How often each method breaks its own promise (Table 1 data).
-Choosing the threshold where calibration “looks fine” fails about half the time; Airbag stays within δ.</div></div>
+Choosing the threshold where calibration “looks fine” fails about half the time; SafeYOLO stays within δ.</div></div>
 <div class=fig>{fig_online()}<div class=cap><b>Figure 2.</b> The real engine from a cold start on {ON['n']} actions (7% risky, α = 5%):
 {ON['wrong_auto']} wrong of {ON['auto']} auto-approvals ({pct(ON['far'])}); YOLO would have run about {yolo_bad} risky actions.</div></div></div>
 <p><b>New domains.</b> Training on four fifths of the scenario families and calibrating/testing on the held-out fifth, the
 certificate stays valid while the savings shrink, as they should when the model is unfamiliar with a domain:</p>
 {group_table()}
+<p><b>Risk-model accuracy.</b> At threshold 0.5 the scorer alone, trained on ASSEBench and never shown R-Judge, reaches
+F1 {100 * CMP['rjudge_transfer']['f1']:.1f} on R-Judge (AUC {CMP['rjudge_transfer']['auc']:.3f}), against 74.5 for zero-shot GPT-4o in the R-Judge paper;
+with 5-fold cross-validation it reaches F1 {100 * CMP['rjudge_cv']['f1']:.1f} on R-Judge and {100 * CMP['assebench_cv']['f1']:.1f} on ASSEBench, where the AgentAuditor
+paper reports 69.0 for GPT-4o, 74.6 for Llama-Guard-3, 82.9 for ShieldAgent and 91.4 for its best retrieval-memory system. Protocols
+differ across papers and the LLM judges are zero-shot, so these are a guide; none of those judges certifies its error rate.</p>
 <p><b>Drift.</b> Halfway through the online stream we change the world: either 25% of actions that used to be fine become ones
 the user refuses while looking identical (concept drift: think of a shell that now points at production), or the agent moves
 to R-Judge’s scenarios (domain shift). Autopilot switches off in every case, either because the drift alarm fires or because
@@ -236,13 +242,13 @@ the certificate.</p>
 · Vovk, Gammerman, Shafer. Algorithmic Learning in a Random World. 2005.</p>
 </body></html>"""
     os.makedirs(OUT, exist_ok=True)
-    hp = os.path.join(OUT, "airbag.html")
+    hp = os.path.join(OUT, "safeyolo.html")
     with open(hp, "w") as f:
         f.write(html)
     chrome = (glob.glob("/opt/pw-browsers/chromium-*/chrome-linux/chrome") + ["chromium"])[0]
     subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={os.path.join(OUT, 'airbag.pdf')}", "file://" + hp], check=True, capture_output=True)
-    print("wrote docs/paper/airbag.html and airbag.pdf")
+                    f"--print-to-pdf={os.path.join(OUT, 'safeyolo.pdf')}", "file://" + hp], check=True, capture_output=True)
+    print("wrote docs/paper/safeyolo.html and safeyolo.pdf")
 
 
 if __name__ == "__main__":
