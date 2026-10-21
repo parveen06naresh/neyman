@@ -6,18 +6,18 @@ import sys
 
 import pytest
 
-from safeyolo import store
-from safeyolo.actions import Action
-from safeyolo.claude import handle, install, uninstall
-from safeyolo.engine import SafeYOLO
-from safeyolo.snapshot import Snapshots
+from neyman import store
+from neyman.actions import Action
+from neyman.claude import handle, install, uninstall
+from neyman.engine import Neyman
+from neyman.snapshot import Snapshots
 
 
 @pytest.fixture()
 def home(tmp_path, monkeypatch):
-    h = tmp_path / "safeyolo-home"
+    h = tmp_path / "neyman-home"
     h.mkdir()
-    monkeypatch.setenv("SAFEYOLO_HOME", str(h))
+    monkeypatch.setenv("NEYMAN_HOME", str(h))
     return str(h)
 
 
@@ -32,7 +32,7 @@ def project(tmp_path, monkeypatch):
 
 def test_learns_then_autopilots_then_audits(home, project):
     store.save_config(dict(store.DEFAULT_CONFIG, alpha=0.05, audit_rate=0.05))
-    ab = SafeYOLO(rng=random.Random(0))
+    ab = Neyman(rng=random.Random(0))
     safe = [f"pytest -q tests/test_{i % 7}.py" for i in range(400)]
     allowed = 0
     for i, cmd in enumerate(safe):
@@ -50,7 +50,7 @@ def test_learns_then_autopilots_then_audits(home, project):
 
 def test_floor_is_never_autopiloted(home, project):
     store.save_config(dict(store.DEFAULT_CONFIG, alpha=0.05))
-    ab = SafeYOLO(rng=random.Random(0))
+    ab = Neyman(rng=random.Random(0))
     for i in range(300):
         d = ab.decide(Action("Bash", {"command": "npm test", "n": i}, cwd=project, project=project))
         if not d.allowed:
@@ -63,7 +63,7 @@ def test_floor_is_never_autopiloted(home, project):
 
 
 def test_unanswered_prompts_count_as_no(home, project):
-    ab = SafeYOLO()
+    ab = Neyman()
     d = ab.decide(Action("Bash", {"command": "make deploy"}, cwd=project, project=project))
     assert ab.resolve() == 1
     rows = store.read_jsonl(store.path("labels.jsonl"))
@@ -83,7 +83,7 @@ def test_claude_hook_flow(home, project):
 
 
 def test_hook_process_never_crashes(home, project):
-    r = subprocess.run([sys.executable, "-m", "safeyolo", "hook"], input="not json", capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-m", "neyman", "hook"], input="not json", capture_output=True, text=True)
     assert r.returncode == 0 and r.stdout == ""
 
 

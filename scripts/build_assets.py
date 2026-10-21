@@ -1,7 +1,7 @@
-"""Build the files shipped inside the package (safeyolo/data/):
+"""Build the files shipped inside the package (neyman/data/):
 
   prior.json.gz       prior scorer trained on all of ASSEBench (Apache-2.0)
-  demo_prior.json.gz  prior trained on ASSEBench-safety only (what `safeyolo demo` starts from)
+  demo_prior.json.gz  prior trained on ASSEBench-safety only (what `neyman demo` starts from)
   demo.jsonl.gz       ASSEBench-security records the demo replays (none within cosine 0.9 of a
                       record demo_prior was trained on)
 
@@ -15,10 +15,10 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from safeyolo.datasets import load_assebench, similar_to  # noqa: E402
-from safeyolo.train import fit_prior  # noqa: E402
+from neyman.datasets import load_assebench, similar_to  # noqa: E402
+from neyman.train import fit_prior  # noqa: E402
 
-DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "safeyolo", "data")
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "neyman", "data")
 
 
 def dump(scorer, name):

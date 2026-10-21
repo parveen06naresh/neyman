@@ -1,11 +1,11 @@
-"""Local state under ~/.safeyolo (override with SAFEYOLO_HOME). Nothing leaves your machine.
+"""Local state under ~/.neyman (override with NEYMAN_HOME). Nothing leaves your machine.
 
   config.json      your dial: alpha, delta, audit rate
-  labels.jsonl     every approve/deny SafeYOLO has learned from (append-only)
+  labels.jsonl     every approve/deny Neyman has learned from (append-only)
   state.json       certificate, drift guard, pending prompts, counters
   personal.json    your personal model weights (rebuilt from labels.jsonl)
   events.jsonl     decision log (what was auto-approved, what was asked, and why)
-  snapshots/       shadow git repos used by `safeyolo undo`
+  snapshots/       shadow git repos used by `neyman undo`
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ DEFAULT_CONFIG = {
 
 
 def home() -> str:
-    h = os.environ.get("SAFEYOLO_HOME") or os.path.join(os.path.expanduser("~"), ".safeyolo")
+    h = os.environ.get("NEYMAN_HOME") or os.path.join(os.path.expanduser("~"), ".neyman")
     os.makedirs(h, exist_ok=True)
     return h
 

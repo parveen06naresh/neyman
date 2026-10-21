@@ -18,7 +18,7 @@
   "approve_rate": 0.8013616339607529,
   "far": 0.4737631184407796
  },
- "safeyolo": {
+ "neyman": {
   "0.01": {
    "approve_rate": 0.0,
    "safe_auto_share": 0.0,

@@ -26,8 +26,8 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from safeyolo.certify import certify  # noqa: E402
-from safeyolo.datasets import load_assebench, load_rjudge  # noqa: E402
+from neyman.certify import certify  # noqa: E402
+from neyman.datasets import load_assebench, load_rjudge  # noqa: E402
 from scripts.compare import fit, folds_of, metrics  # noqa: E402
 
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")

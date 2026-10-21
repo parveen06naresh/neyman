@@ -15,4 +15,4 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest -q
-      - run: safeyolo demo --fast
+      - run: neyman demo --fast

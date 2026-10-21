@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-from safeyolo.actions import Action
-from safeyolo.rules import hard_floor
+from neyman.actions import Action
+from neyman.rules import hard_floor
 
 PROJECT = "/work/app"
 

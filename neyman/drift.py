@@ -1,7 +1,7 @@
 """Drift guard: keep the certificate honest after it is issued.
 
 The certificate assumes tomorrow's actions look like the calibration ones. Agents, projects and
-your own standards change, so SafeYOLO keeps spot-checking: a small random share of actions that
+your own standards change, so Neyman keeps spot-checking: a small random share of actions that
 autopilot *would* approve are sent to you anyway ("audits"). Each audit is an unbiased sample of
 what autopilot is approving right now.
 
@@ -13,7 +13,7 @@ a few dozen audits because the max(W, 1) reset stops old good behaviour from bei
 (A plain e-process would bank it: after a long clean run its wealth is near 0 and it reacts
 slowly when your standards change.)
 
-When it fires, autopilot is revoked immediately and SafeYOLO asks again until it has re-earned a
+When it fires, autopilot is revoked immediately and Neyman asks again until it has re-earned a
 certificate on fresh data. Same family of tools as Thrift's drift guard, and safe to check after
 every single audit.
 """

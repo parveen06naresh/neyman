@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "safeyolo"
+name = "neyman"
 version = "0.1.0"
 description = "Certified autopilot for AI agents: skip most permission prompts, with a provable cap on wrong approvals, plus undo."
 readme = "README.md"
@@ -24,16 +24,16 @@ bench = ["numpy>=1.24", "scikit-learn>=1.3"]
 dev = ["numpy>=1.24", "scikit-learn>=1.3", "pytest>=7", "ruff>=0.5"]
 
 [project.scripts]
-safeyolo = "safeyolo.cli:main"
+neyman = "neyman.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/parveen06naresh/safeyolo"
+Homepage = "https://github.com/parveen06naresh/neyman"
 
 [tool.setuptools]
-packages = ["safeyolo"]
+packages = ["neyman"]
 
 [tool.setuptools.package-data]
-safeyolo = ["data/*.gz"]
+neyman = ["data/*.gz"]
 
 [tool.ruff]
 line-length = 130

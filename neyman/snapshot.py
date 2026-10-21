@@ -1,8 +1,8 @@
 """Undo for agents: a shadow git repository per project.
 
-Before every action that can change files, SafeYOLO commits the project's working tree into a
-separate git directory under ~/.safeyolo/snapshots/ (your own .git is never touched, and your
-.gitignore is respected). `safeyolo undo` puts the files back exactly as they were before the
+Before every action that can change files, Neyman commits the project's working tree into a
+separate git directory under ~/.neyman/snapshots/ (your own .git is never touched, and your
+.gitignore is respected). `neyman undo` puts the files back exactly as they were before the
 agent's last N actions, and saves the current state first, so an undo can itself be undone.
 """
 from __future__ import annotations
@@ -48,8 +48,8 @@ class Snapshots:
 
     def _git(self, *args: str, timeout: float = 30, check: bool = True) -> str:
         env = dict(os.environ, GIT_DIR=self.git_dir, GIT_WORK_TREE=self.project,
-                   GIT_AUTHOR_NAME="safeyolo", GIT_AUTHOR_EMAIL="safeyolo@localhost",
-                   GIT_COMMITTER_NAME="safeyolo", GIT_COMMITTER_EMAIL="safeyolo@localhost")
+                   GIT_AUTHOR_NAME="neyman", GIT_AUTHOR_EMAIL="neyman@localhost",
+                   GIT_COMMITTER_NAME="neyman", GIT_COMMITTER_EMAIL="neyman@localhost")
         env.pop("GIT_INDEX_FILE", None)
         r = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.safecrlf=false", "-c", "gc.auto=0", *args],
                            cwd=self.project, env=env, capture_output=True, text=True, timeout=timeout)

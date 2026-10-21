@@ -1,4 +1,4 @@
-"""safeyolo: certified autopilot for AI agents."""
+"""neyman: certified autopilot for AI agents."""
 from __future__ import annotations
 
 import argparse
@@ -8,7 +8,7 @@ import sys
 
 from . import __version__, store
 from .actions import Action
-from .engine import SafeYOLO
+from .engine import Neyman
 
 B, D, R, G, Y, C, X = "\033[1m", "\033[2m", "\033[31m", "\033[32m", "\033[33m", "\033[36m", "\033[0m"
 if not sys.stdout.isatty() or os.environ.get("NO_COLOR"):
@@ -22,24 +22,24 @@ def _pct(x: float) -> str:
 def cmd_install(a) -> int:
     from .claude import install
     sp = install(a.scope)
-    ab = SafeYOLO()
+    ab = Neyman()
     ab.recertify(force=True)
     ab.save()
-    print(f"{G}SafeYOLO is on.{X} Hooks added to {sp}")
-    print(f"  Dial: false-approval rate <= {_pct(ab.cfg['alpha'])} with {1 - ab.cfg['delta']:.0%} confidence  (change: safeyolo dial 1%)")
-    print("  SafeYOLO will watch your answers to Claude Code's prompts and switch on autopilot once it has earned it.")
-    print(f"  Tip: {B}safeyolo learn{X} warms it up from your past Claude Code sessions.  {B}safeyolo status{X} shows progress.")
+    print(f"{G}Neyman is on.{X} Hooks added to {sp}")
+    print(f"  Dial: false-approval rate <= {_pct(ab.cfg['alpha'])} with {1 - ab.cfg['delta']:.0%} confidence  (change: neyman dial 1%)")
+    print("  Neyman will watch your answers to Claude Code's prompts and switch on autopilot once it has earned it.")
+    print(f"  Tip: {B}neyman learn{X} warms it up from your past Claude Code sessions.  {B}neyman status{X} shows progress.")
     return 0
 
 
 def cmd_uninstall(a) -> int:
     from .claude import uninstall
-    print(f"Removed SafeYOLO hooks from {uninstall(a.scope)}. Your data stays in {store.home()} (delete it any time).")
+    print(f"Removed Neyman hooks from {uninstall(a.scope)}. Your data stays in {store.home()} (delete it any time).")
     return 0
 
 
 def cmd_status(a) -> int:
-    ab = SafeYOLO()
+    ab = Neyman()
     ab.recertify()
     ab.save()
     s = ab.status()
@@ -48,7 +48,7 @@ def cmd_status(a) -> int:
         return 0
     c, cert = s["counts"], s["certificate"] or {}
     total = c["auto"] + c["asked"]
-    print(f"{B}SafeYOLO {__version__}{X}  dial: false approvals <= {_pct(s['alpha'])} at {1 - s['delta']:.0%} confidence")
+    print(f"{B}Neyman {__version__}{X}  dial: false approvals <= {_pct(s['alpha'])} at {1 - s['delta']:.0%} confidence")
     if s["mode"] == "autopilot":
         print(f"  {G}AUTOPILOT ON{X}  threshold {cert['threshold']:.3f}, handles ~{_pct(cert['approve_rate'])} of eligible actions")
         print(f"  evidence: {cert['k_selected']} no's in {cert['n_selected']} comparable answers -> true rate <= {_pct(cert['far_upper'])} (upper bound)")
@@ -73,7 +73,7 @@ def cmd_dial(a) -> int:
         cfg["delta"] = 1 - float(a.confidence.rstrip("%")) / 100
     store.save_config(cfg)
     with store.locked():
-        ab = SafeYOLO()
+        ab = Neyman()
         ab.state["drift"] = None
         cert = ab.recertify(force=True)
         ab.save()
@@ -84,7 +84,7 @@ def cmd_dial(a) -> int:
 
 def cmd_explain(a) -> int:
     act = Action("Bash", {"command": a.command}) if not a.tool else Action(a.tool, json.loads(a.input or "{}"))
-    ab = SafeYOLO()
+    ab = Neyman()
     d = ab.decide(act, register=False)
     color = G if d.allowed else (R if d.mode == "floor" else Y)
     print(f"{color}{B}{d.action.upper()}{X}  {act.summary()}")
@@ -109,7 +109,7 @@ def cmd_undo(a) -> int:
         print(f"{R}{e}{X}")
         return 1
     print(f"{G}Restored{X} the project to before: {r['restored_to']['label']}")
-    print(f"  {len(r['files'])} file(s) changed back. Changed your mind? safeyolo undo again restores {r['undo_snapshot'][:8]}... "
+    print(f"  {len(r['files'])} file(s) changed back. Changed your mind? neyman undo again restores {r['undo_snapshot'][:8]}... "
           f"(it was saved first)")
     return 0
 
@@ -128,7 +128,7 @@ def cmd_learn(a) -> int:
         print("No Claude Code history found.")
         return 0
     with store.locked():
-        ab = SafeYOLO()
+        ab = Neyman()
         ab.add_labels(rows)
         ab.recertify(force=True)
         ab.save()
@@ -142,7 +142,7 @@ def cmd_check(a) -> int:
     """Generic agents: JSON action on stdin -> decision JSON on stdout."""
     act = Action.from_dict(json.load(sys.stdin))
     with store.locked():
-        ab = SafeYOLO()
+        ab = Neyman()
         d = ab.decide(act)
         ab.save()
     print(json.dumps({"decision": d.action, "key": d.key, "score": d.score, "mode": d.mode, "reason": d.reason,
@@ -152,7 +152,7 @@ def cmd_check(a) -> int:
 
 def cmd_label(a) -> int:
     with store.locked():
-        ab = SafeYOLO()
+        ab = Neyman()
         ok = ab.record(a.key, approved=a.answer in {"yes", "approve", "y", "1"})
         ab.save()
     print("recorded" if ok else "unknown key (already recorded?)")
@@ -163,7 +163,7 @@ def cmd_pause(a, on: bool) -> int:
     cfg = store.config()
     cfg["enabled"] = on
     store.save_config(cfg)
-    print("SafeYOLO autopilot resumed." if on else "SafeYOLO paused: every prompt goes to you; hard floor and undo still work.")
+    print("Neyman autopilot resumed." if on else "Neyman paused: every prompt goes to you; hard floor and undo still work.")
     return 0
 
 
@@ -173,19 +173,19 @@ def cmd_demo(a) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="safeyolo", description="Certified autopilot for AI agents.")
+    p = argparse.ArgumentParser(prog="neyman", description="Certified autopilot for AI agents.")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd")
-    s = sub.add_parser("install", help="add SafeYOLO to Claude Code")
+    s = sub.add_parser("install", help="add Neyman to Claude Code")
     s.add_argument("--scope", choices=["user", "project", "local"], default="user")
-    s = sub.add_parser("uninstall", help="remove SafeYOLO hooks")
+    s = sub.add_parser("uninstall", help="remove Neyman hooks")
     s.add_argument("--scope", choices=["user", "project", "local"], default="user")
     s = sub.add_parser("status", help="certificate, autopilot state and counters")
     s.add_argument("--json", action="store_true")
-    s = sub.add_parser("dial", help="set your max false-approval rate, e.g. safeyolo dial 1%%")
+    s = sub.add_parser("dial", help="set your max false-approval rate, e.g. neyman dial 1%%")
     s.add_argument("alpha")
     s.add_argument("--confidence", help="e.g. 95%%")
-    s = sub.add_parser("explain", help="what would SafeYOLO do with this command?")
+    s = sub.add_parser("explain", help="what would Neyman do with this command?")
     s.add_argument("command", nargs="?", default="")
     s.add_argument("--tool")
     s.add_argument("--input")

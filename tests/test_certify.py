@@ -1,7 +1,7 @@
 import random
 
-from safeyolo.certify import certify, clopper_pearson_upper, min_n, pvalue
-from safeyolo.drift import DriftGuard
+from neyman.certify import certify, clopper_pearson_upper, min_n, pvalue
+from neyman.drift import DriftGuard
 
 
 def test_min_n_matches_formula():

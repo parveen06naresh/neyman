@@ -20,7 +20,7 @@ import time
 
 from . import store
 from .actions import FILE_TOOLS, READ_TOOLS, Action
-from .engine import SafeYOLO, _extra
+from .engine import Neyman, _extra
 from .snapshot import Snapshots
 
 READ_ONLY_BASH = re.compile(
@@ -64,12 +64,12 @@ def handle(p: dict) -> dict | None:
         if flags:
             why = "; ".join(f.reason for f in flags[:2])
             return {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "ask",
-                                           "permissionDecisionReason": f"SafeYOLO always asks: this {why}."}}
+                                           "permissionDecisionReason": f"Neyman always asks: this {why}."}}
         return None
     if event == "PermissionRequest":
         act = _action(p)
         with store.locked():
-            ab = SafeYOLO()
+            ab = Neyman()
             d = ab.decide(act)
             ab.save()
         if d.allowed:
@@ -78,13 +78,13 @@ def handle(p: dict) -> dict | None:
     if event in ("PostToolUse", "PostToolUseFailure"):
         act = _action(p)
         with store.locked():
-            ab = SafeYOLO()
+            ab = Neyman()
             if ab.record(act.key, approved=True):
                 ab.save()
         return None
     if event in ("UserPromptSubmit", "Stop"):
         with store.locked():
-            ab = SafeYOLO()
+            ab = Neyman()
             ab.resolve()
             ab.recertify()
             ab.save()
@@ -116,19 +116,19 @@ def settings_path(scope: str, project: str | None = None) -> str:
 
 
 def hook_command() -> str:
-    return f'"{sys.executable}" -m safeyolo hook'
+    return f'"{sys.executable}" -m neyman hook'
 
 
 def _is_ours(h: dict) -> bool:
-    return "safeyolo hook" in str(h.get("command", ""))
+    return "neyman hook" in str(h.get("command", ""))
 
 
 def install(scope: str = "user", project: str | None = None) -> str:
     sp = settings_path(scope, project)
     os.makedirs(os.path.dirname(sp), exist_ok=True)
     settings = store.read_json(sp, {})
-    if os.path.exists(sp) and not os.path.exists(sp + ".safeyolo-backup"):
-        shutil.copy(sp, sp + ".safeyolo-backup")
+    if os.path.exists(sp) and not os.path.exists(sp + ".neyman-backup"):
+        shutil.copy(sp, sp + ".neyman-backup")
     hooks = settings.setdefault("hooks", {})
     for event, spec in HOOK_EVENTS.items():
         groups = [g for g in hooks.get(event, []) if not any(_is_ours(h) for h in g.get("hooks", []))]
