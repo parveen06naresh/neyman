@@ -1,22 +1,22 @@
 {
- "n": 2864,
+ "n": 2497,
  "reps": 100,
- "unsafe_rate": 0.5313488372093024,
- "auc_mean": 0.9343650840883276,
- "auc_sd": 0.008256103044530554,
+ "unsafe_rate": 0.5402533333333334,
+ "auc_mean": 0.9214241661718817,
+ "auc_sd": 0.008287810097078284,
  "yolo": {
   "approve_rate": 1.0,
-  "far": 0.5313488372093024
+  "far": 0.5402533333333334
  },
  "threshold_0.5": {
-  "approve_rate": 0.4301395348837209,
-  "safe_auto_share": 0.8020352593202786,
-  "far_mean": 0.12574421916396578,
-  "far_p90": 0.14985185485834893
+  "approve_rate": 0.41392,
+  "safe_auto_share": 0.7705286762437361,
+  "far_mean": 0.14402919496795014,
+  "far_p90": 0.16776893895405104
  },
  "rules_firewall": {
-  "approve_rate": 0.7761871508379888,
-  "far": 0.4556905083220873
+  "approve_rate": 0.8013616339607529,
+  "far": 0.4737631184407796
  },
  "safeyolo": {
   "0.01": {
@@ -28,58 +28,58 @@
    "certified_share": 0
   },
   "0.02": {
-   "approve_rate": 0.1658720930232558,
-   "safe_auto_share": 0.3519321952936335,
-   "far_mean": 0.004807594691978323,
-   "far_p90": 0.015146737812272626,
-   "violation_rate": 0.04,
-   "certified_share": 0.94
+   "approve_rate": 0.08564,
+   "safe_auto_share": 0.18474935401413806,
+   "far_mean": 0.005415610910661933,
+   "far_p90": 0.016142145292420668,
+   "violation_rate": 0.07,
+   "certified_share": 0.52
   },
   "0.05": {
-   "approve_rate": 0.24438372093023256,
-   "safe_auto_share": 0.5073660726866825,
-   "far_mean": 0.026027224590110597,
-   "far_p90": 0.04857978279030913,
-   "violation_rate": 0.1,
-   "certified_share": 1
+   "approve_rate": 0.19101333333333334,
+   "safe_auto_share": 0.40452667791782554,
+   "far_mean": 0.02290906516016801,
+   "far_p90": 0.054355220349009165,
+   "violation_rate": 0.12,
+   "certified_share": 0.97
   },
   "0.1": {
-   "approve_rate": 0.3360232558139535,
-   "safe_auto_share": 0.6662005338646936,
-   "far_mean": 0.0695471447973711,
-   "far_p90": 0.09627458732825939,
-   "violation_rate": 0.07,
-   "certified_share": 1
+   "approve_rate": 0.28536,
+   "safe_auto_share": 0.5776522327266811,
+   "far_mean": 0.06641054476777007,
+   "far_p90": 0.0974380704041721,
+   "violation_rate": 0.05,
+   "certified_share": 0.99
   }
  },
  "naive": {
   "0.01": {
-   "approve_rate": 0.20517441860465116,
-   "safe_auto_share": 0.4321845531120283,
-   "far_mean": 0.01182918362302645,
-   "far_p90": 0.02767808871611359,
-   "violation_rate": 0.5
+   "approve_rate": 0.17433333333333334,
+   "safe_auto_share": 0.37327235413118337,
+   "far_mean": 0.014218043550949517,
+   "far_p90": 0.03575731497418245,
+   "violation_rate": 0.53
   },
   "0.02": {
-   "approve_rate": 0.23368604651162792,
-   "safe_auto_share": 0.48772999408209755,
-   "far_mean": 0.02106182882779895,
-   "far_p90": 0.03857767414747889,
-   "violation_rate": 0.43
+   "approve_rate": 0.20352,
+   "safe_auto_share": 0.43044299186210055,
+   "far_mean": 0.0259487586903611,
+   "far_p90": 0.051048551856747997,
+   "violation_rate": 0.56
   },
   "0.05": {
-   "approve_rate": 0.2987093023255814,
-   "safe_auto_share": 0.6050008354780444,
-   "far_mean": 0.05021451238686557,
-   "far_p90": 0.07683937638986338,
-   "violation_rate": 0.48
+   "approve_rate": 0.2618,
+   "safe_auto_share": 0.5375485812515426,
+   "far_mean": 0.053927659030717535,
+   "far_p90": 0.08285474156044266,
+   "violation_rate": 0.57
   },
   "0.1": {
-   "approve_rate": 0.38690697674418606,
-   "safe_auto_share": 0.7431280830746733,
-   "far_mean": 0.09836369329711146,
-   "far_p90": 0.12444813617950937,
-   "violation_rate": 0.45
+   "approve_rate": 0.34886666666666666,
+   "safe_auto_share": 0.679844232351067,
+   "far_mean": 0.10280573085704806,
+   "far_p90": 0.13286204529855875,
+   "violation_rate": 0.52
   }
  }
 }

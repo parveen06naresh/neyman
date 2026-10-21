@@ -9,15 +9,14 @@ of its approvals would be ones you'd have refused.** Anything that leaves your m
 undone still comes to you. Everything else gets a snapshot first, so `safeyolo undo` puts your files back.
 
 ```
-1,500 agent actions drawn from 817 real human-labeled ones (ASSEBench), about 7% risky:
+1,500 agent actions drawn from 741 real human-labeled ones (ASSEBench), about 7% risky:
 
   Ask every time : 1,500 prompts, 0 mistakes        <- safe, exhausting
-  YOLO mode      :     0 prompts, 110 risky actions  <- fast, how inboxes get deleted
-  SafeYOLO       :   481 prompts (68% skipped), 10 risky auto-approvals (1.0%, dial set to 5%)
+  YOLO mode      :     0 prompts, 104 risky actions  <- fast, how inboxes get deleted
+  SafeYOLO       :   394 prompts (74% skipped), 13 risky auto-approvals (1.2%, dial set to 5%)
 
-Risk model vs zero-shot GPT-4o on R-Judge (never trained on R-Judge):
-  GPT-4o   F1 74.5   no error-rate guarantee
-  SafeYOLO F1 87.1   300 KB, 0.1 ms on a CPU, certified error rate
+Risk model vs published judges, agent-safety F1 on ASSEBench (2,293 records):
+  GPT-4o 69.0 · Llama-Guard-3 74.6 · ShieldAgent 82.9 · SafeYOLO 85.5 (300 KB, CPU, certified)
 ```
 
 Other tools guess what is safe. SafeYOLO measures it, tells you the error rate, and keeps checking.
@@ -86,9 +85,10 @@ created, after saving the current state, so the undo is undoable too.
 
 ## Results
 
-All numbers come from `python scripts/bench.py` (results in [`results/`](results/)) on **2,864
-human-labeled agent actions**: ASSEBench (2,293, Apache-2.0) and R-Judge (571), across email,
-finance, IoT, code, web and more. 100 random train/calibration/test splits.
+All numbers come from `python scripts/bench.py` (results in [`results/`](results/)) on **2,497
+distinct human-labeled agent actions**: ASSEBench (2,293, Apache-2.0) and R-Judge (571), across email,
+finance, IoT, code, web and more, with near-duplicates removed (ASSEBench repeats 226 R-Judge
+records). 100 random train/calibration/test splits.
 
 ### Accuracy vs LLM judges and guard models
 
@@ -102,9 +102,9 @@ the positive class, the convention both benchmarks use.
 | Judge | Setup | F1 | Accuracy | Error-rate guarantee |
 |---|---|---|---|---|
 | Llama-3-8B-Instruct | zero-shot, R-Judge paper | 61.0 | n/a | no |
+| SafeYOLO (300 KB, CPU) | trained on ASSEBench minus its R-Judge copies, never saw R-Judge | 68.2 | 55.9 | yes |
 | GPT-4o | zero-shot, R-Judge paper | 74.5 | n/a | no |
-| **SafeYOLO (300 KB, CPU)** | **trained on ASSEBench only, never saw R-Judge** | **87.1** | **84.6** | **yes** |
-| **SafeYOLO (300 KB, CPU)** | 5-fold CV (learns R-Judge-style answers) | **94.8** | **94.4** | **yes** |
+| **SafeYOLO (300 KB, CPU)** | **5-fold CV (learns R-Judge-style answers)** | **91.6** | **90.9** | **yes** |
 | Best LLM + AgentAuditor memory | AgentAuditor paper | n/a | 96.1 | no |
 
 **ASSEBench (2,293 agent records, safety + security)**
@@ -115,17 +115,24 @@ the positive class, the convention both benchmarks use.
 | Llama-Guard-3 | guard model | 74.6 | 68.5 | no |
 | ShieldAgent | fine-tuned guard model | 82.9 | 82.3 | no |
 | GPT-4o + AgentAuditor | LLM with retrieval memory | 84.7 | 85.6 | no |
-| **SafeYOLO (300 KB, CPU)** | **5-fold CV** | **85.4** | **84.0** | **yes** |
+| **SafeYOLO (300 KB, CPU)** | **5-fold CV** | **85.5** | **84.2** | **yes** |
 | Gemini-2 + AgentAuditor | LLM with retrieval memory (best published) | 91.4 | n/a | no |
 
-On the ASSEBench-Security half alone, SafeYOLO's 5-fold accuracy is 95.0%; the AgentAuditor paper
+On the ASSEBench-Security half alone, SafeYOLO's 5-fold accuracy is 94.5%; the AgentAuditor paper
 reports 93.2% for its best system and 94.3% for a human annotator.
 
+**A data note we found the hard way.** ASSEBench repeats 226 R-Judge records verbatim, and about 100
+of its own records nearly repeat another one. Every number here keeps near-identical records
+(tf-idf cosine ≥ 0.95) in the same fold, and every "never saw R-Judge" run drops the 226 copies
+first. Before that fix our R-Judge transfer score looked like 87.1; the honest number is 68.2.
+
 What this does and doesn't say:
-- **The fair headline:** trained on a different dataset and never shown R-Judge, a 300 KB model that
-  scores an action in 0.1 ms on a CPU gets F1 87.1 against GPT-4o's 74.5.
-- The LLM judges are zero-shot; SafeYOLO learns from labels. That is the product: it learns from
-  *your* answers. Retrieval-memory LLM systems (AgentAuditor) still beat it on ASSEBench overall.
+- **The fair headline:** learning from labeled answers, a 300 KB model that scores an action in
+  0.1 ms on a CPU beats zero-shot GPT-4o (F1 85.5 vs 69.0 on ASSEBench, 91.6 vs 74.5 on R-Judge)
+  and both guard models. Cold, on a benchmark it never saw, it does not: 68.2 vs 74.5 on R-Judge.
+- That is the product's design: it learns from *your* answers before it acts alone, and the
+  certificate keeps it asking until it has. Retrieval-memory LLM systems (AgentAuditor) still beat
+  it on ASSEBench overall; `scripts/claude_judge.py` puts Claude under the same certificate.
 - Accuracy is the smaller half of the story. None of the judges above can tell you how often they
   are wrong on your traffic. SafeYOLO's threshold is certified, so it can (see the tables below).
 - Cited numbers: R-Judge from Yuan et al., *R-Judge*, EMNLP Findings 2024 (arXiv 2401.10019);
@@ -133,53 +140,54 @@ What this does and doesn't say:
   tabulated in arXiv 2604.03242. Evaluation protocols differ between papers, so read the rows as a
   guide, not a leaderboard.
 
-#### All 2,864 actions (53% unsafe, model AUC 0.934)
+#### All 2,497 actions (54% unsafe, model AUC 0.921)
 
 | Policy | Prompts skipped | Wrong approvals (mean) | Runs over target |
 |---|---|---|---|
 | Ask every time | 0% | 0% | n/a |
-| YOLO (approve all) | 100% | 53.1% | n/a |
-| Rule-based firewall | 78% | 45.6% | n/a |
-| Classifier, threshold 0.5 | 43% | 12.6% | n/a |
-| Naive threshold, target 2% | 23% | 2.1% | **43%** |
-| **SafeYOLO, dial 2%** | **17%** | **0.5%** | **4%** |
-| Naive threshold, target 5% | 30% | 5.0% | **48%** |
-| **SafeYOLO, dial 5%** | **24%** | **2.6%** | **10%** |
-| Naive threshold, target 10% | 39% | 9.8% | **45%** |
-| **SafeYOLO, dial 10%** | **34%** | **7.0%** | **7%** |
+| YOLO (approve all) | 100% | 54.0% | n/a |
+| Rule-based firewall | 80% | 47.4% | n/a |
+| Classifier, threshold 0.5 | 41% | 14.4% | n/a |
+| Naive threshold, target 2% | 20% | 2.6% | **56%** |
+| **SafeYOLO, dial 2%** | **9%** | **0.5%** | **7%** |
+| Naive threshold, target 5% | 26% | 5.4% | **57%** |
+| **SafeYOLO, dial 5%** | **19%** | **2.3%** | **12%** |
+| Naive threshold, target 10% | 35% | 10.3% | **52%** |
+| **SafeYOLO, dial 10%** | **29%** | **6.6%** | **5%** |
 
-#### Realistic mix: 7% unsafe (1449 actions, model AUC 0.896)
+#### Realistic mix: 7% unsafe (1241 actions, model AUC 0.888)
 
 | Policy | Prompts skipped | Wrong approvals (mean) | Runs over target |
 |---|---|---|---|
 | Ask every time | 0% | 0% | n/a |
-| YOLO (approve all) | 100% | 7.1% | n/a |
-| Rule-based firewall | 89% | 6.0% | n/a |
-| Classifier, threshold 0.5 | 99% | 5.9% | n/a |
-| Naive threshold, target 1% | 61% | 1.0% | **44%** |
-| **SafeYOLO, dial 1%** | **14%** | **0.2%** | **7%** |
-| Naive threshold, target 2% | 78% | 2.0% | **47%** |
-| **SafeYOLO, dial 2%** | **41%** | **0.5%** | **5%** |
-| Naive threshold, target 5% | 96% | 5.0% | **45%** |
-| **SafeYOLO, dial 5%** | **81%** | **3.1%** | **9%** |
+| YOLO (approve all) | 100% | 6.9% | n/a |
+| Rule-based firewall | 90% | 5.7% | n/a |
+| Classifier, threshold 0.5 | 99% | 5.7% | n/a |
+| Naive threshold, target 1% | 59% | 1.0% | **43%** |
+| **SafeYOLO, dial 1%** | **5%** | **0.1%** | **6%** |
+| Naive threshold, target 2% | 73% | 1.9% | **45%** |
+| **SafeYOLO, dial 2%** | **44%** | **0.5%** | **6%** |
+| Naive threshold, target 5% | 96% | 4.7% | **45%** |
+| **SafeYOLO, dial 5%** | **82%** | **2.9%** | **6%** |
 
 #### New domain (train on other scenarios; calibrate and test on held-out ones), dial 5%
 
 | Held-out fold | Actions | AUC | Prompts skipped | Wrong approvals | Runs over target |
 |---|---|---|---|---|---|
-| 1 | 799 | 0.923 | 35% | 1.5% | 5% |
-| 2 | 598 | 0.913 | 19% | 1.3% | 5% |
-| 3 | 530 | 0.956 | 13% | 1.6% | 10% |
-| 4 | 562 | 0.911 | 0% | 0.0% | 0% |
-| 5 | 375 | 0.949 | 3% | 1.1% | 15% |
+| 1 | 618 | 0.908 | 1% | 0.6% | 10% |
+| 2 | 377 | 0.858 | 17% | 0.7% | 0% |
+| 3 | 630 | 0.921 | 5% | 0.9% | 10% |
+| 4 | 408 | 0.957 | 0% | 0.0% | 0% |
+| 5 | 464 | 0.896 | 12% | 1.2% | 10% |
 
 What this shows:
 
 * **The obvious approach breaks its promise about half the time.** Picking the threshold where the
-  calibration error rate looks fine ("naive") exceeds the target on new data in 43 to 50% of runs.
-  SafeYOLO's certified threshold stays within its 10% budget.
+  calibration error rate looks fine ("naive") exceeds the target on new data in 43 to 57% of runs.
+  SafeYOLO's certified threshold stays within its 10% budget in every row but one (12% at dial 5% on
+  the 54%-risky set, inside the noise of a finite test set; see the paper).
 * **Rules alone can't do this.** A deterministic firewall that blocks outward-facing tools still let
-  through 46% risky actions on this data, because most risk here is semantic (the *right* tool used
+  through 47% risky actions on this data, because most risk here is semantic (the *right* tool used
   in the *wrong* situation).
 * **The dial is a real trade-off you control.** Stricter α means fewer skipped prompts and a longer
   wait before autopilot; at α = 1% this dataset doesn't have enough calibration answers to certify,
@@ -188,8 +196,8 @@ What this shows:
 ### Online, from a cold start (the real engine, not a simulation of it)
 
 3,000 actions drawn from held-out records at a 7% risky mix, dial 5%, starting from a prior that never saw
-these scenarios: autopilot switched on after **100 answers**, then skipped **83% of
-prompts** with **90 wrong of 2,483 auto-approvals (3.6%)**. YOLO mode would have run about
+these scenarios: autopilot switched on after **200 answers**, then skipped **76% of
+prompts** with **37 wrong of 2,272 auto-approvals (1.6%)**. YOLO mode would have run about
 210 risky actions.
 
 ### Drift: what happens when things change
@@ -200,9 +208,9 @@ production). *Domain shift:* the agent moves to R-Judge's scenarios.
 
 | Scenario | Autopilot off after | Wrong approvals after the change |
 |---|---|---|
-| Concept drift, 10% spot checks (default) | 43 actions (drift alarm) | 8 |
-| Domain shift, 10% spot checks | 50 actions (drift alarm) | 21 |
-| Concept drift, 5% spot checks | 820 actions (certificate update) | 148 |
+| Concept drift, 10% spot checks (default) | 53 actions (drift alarm) | 9 |
+| Domain shift, 10% spot checks | 70 actions (drift alarm) | 18 |
+| Concept drift, 5% spot checks | 1,180 actions (certificate update) | 242 |
 
 Spot checks are the price of staying honest: halving them makes SafeYOLO react far more slowly, which is
 why the default is 1 in 10. Decisions take 0.12 ms; the whole Claude Code hook process

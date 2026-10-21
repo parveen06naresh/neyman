@@ -35,8 +35,8 @@ calibration data unbiased and feeds a drift detector that switches autopilot off
 Anything irreversible or outward-facing (push, deploy, delete outside the project, secrets, sending
 email or money) always comes to you, and every file change is snapshotted so `safeyolo undo` works.
 
-On 2,864 human-labeled agent actions (ASSEBench + R-Judge) at a realistic 7% risky mix, it skips 81%
-of prompts at α = 5% with 3.1% wrong approvals. The naive way to pick a threshold misses its own
+On 2,497 distinct human-labeled agent actions (ASSEBench + R-Judge) at a realistic 7% risky mix, it skips 82%
+of prompts at α = 5% with 2.9% wrong approvals. The naive way to pick a threshold misses its own
 target in about 45% of runs; SafeYOLO's stays inside its 10% budget. `safeyolo demo` replays it in 20
 seconds.
 
@@ -50,10 +50,10 @@ are a parser, not a sandbox. Paper and every number are reproducible from the re
    turn on YOLO mode, and that's how agents delete inboxes. I built a third option: SafeYOLO. 🧵
 2. SafeYOLO answers your agent's prompts for you, but only after it can *prove* at most α of its
    approvals are ones you'd refuse. α is your dial. Default: 2%.
-3. 1,500 agent actions drawn from 817 real human-labeled ones, 7% risky:
+3. 1,500 agent actions drawn from 741 real human-labeled ones, 7% risky:
    Ask every time: 1,500 prompts.
-   YOLO: 110 risky actions run.
-   SafeYOLO: 481 prompts, 10 risky auto-approvals.
+   YOLO: 104 risky actions run.
+   SafeYOLO: 394 prompts, 13 risky auto-approvals.
    (video)
 4. The trick isn't the model. It's the threshold. Picking it "where it looks fine" breaks its
    promise ~45% of the time. SafeYOLO uses Learn-then-Test (conformal risk control) and stays inside
@@ -78,8 +78,8 @@ guarantee, that at most 2% of its approvals are ones you would have refused.
 
 On 1,500 agent actions drawn from real, human-labeled data:
 → Asking every time: 1,500 prompts
-→ No prompts at all: 110 risky actions run unchecked
-→ SafeYOLO: 481 prompts, 10 risky approvals
+→ No prompts at all: 104 risky actions run unchecked
+→ SafeYOLO: 394 prompts, 13 risky approvals
 
 The hard part was not the model. It was proving when to trust it.
 The obvious way to set the threshold broke its own promise in about 45% of my test runs.

@@ -35,7 +35,7 @@ def offline_table(name, alphas=("0.02", "0.05", "0.1")) -> str:
 
 def main():
     o, r = load("offline"), load("realistic")
-    print(f"### All 2,864 actions ({pct(o['unsafe_rate'], 0)} unsafe, model AUC {o['auc_mean']:.3f})\n")
+    print(f"### All {o['n']:,} actions ({pct(o['unsafe_rate'], 0)} unsafe, model AUC {o['auc_mean']:.3f})\n")
     print(offline_table("offline"))
     print(f"\n### Realistic mix: {pct(r['unsafe_rate'], 0)} unsafe ({r['n']} actions, model AUC {r['auc_mean']:.3f})\n")
     print(offline_table("realistic", ("0.01", "0.02", "0.05")))

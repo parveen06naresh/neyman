@@ -161,7 +161,7 @@ auto-approves agent actions only under a statistical certificate: with probabili
 auto-approved actions the user would have refused is at most α. SafeYOLO combines (i) a deterministic hard floor for
 irreversible and outward-facing actions, (ii) a personal risk model learned from the user’s own approve/deny answers,
 thresholded with Learn-then-Test on a calibration stream kept unbiased by random spot checks, (iii) a CUSUM e-detector
-that revokes autopilot under drift, and (iv) shadow-git snapshots for undo. On 2,864 human-labeled agent actions
+that revokes autopilot under drift, and (iv) shadow-git snapshots for undo. On {OFF['n']:,} distinct human-labeled agent actions
 (ASSEBench, R-Judge) resampled to a realistic 7% risky mix, SafeYOLO skips {pct(RE['safeyolo']['0.05']['approve_rate'], 0)} of prompts at α = 5%
 with {pct(RE['safeyolo']['0.05']['far_mean'])} wrong approvals, while the obvious uncertified threshold exceeds its own target in
 {pct(RE['naive']['0.05']['violation_rate'], 0)} of runs. Run online from a cold start, it switches autopilot on after {ON['autopilot_on_at']} answers and
@@ -199,12 +199,13 @@ restores files and removes created ones after snapshotting the present, so undo 
 
 <h2>3. Experiments</h2>
 <p>Data: ASSEBench (2,293 records, safety and security sets) and R-Judge (571), each a human-labeled agent interaction across
-email, finance, IoT, software, web and more. Each record is one decision. Splits are 40/30/30 train/calibration/test,
+email, finance, IoT, software, web and more. Each record is one decision. ASSEBench repeats 226 R-Judge records verbatim and
+contains near-identical pairs of its own, so we keep one record per group with tf-idf cosine ≥ 0.95, leaving {OFF['n']:,}. Splits are 40/30/30 train/calibration/test,
 repeated 100 times; δ = 10%. “P(over target)” is the share of runs whose test-set rate exceeded α (it includes test-set noise,
 so it is conservative for SafeYOLO).</p>
 <div class=figs><div class=fig>{table(RE, ('0.01', '0.02', '0.05'))}<div class=cap><b>Table 1.</b> Realistic 7% risky mix ({RE['n']} actions,
 AUC {RE['auc_mean']:.3f}). At α ≥ the base rate the problem is trivial, so α = 10% is omitted.</div></div>
-<div class=fig>{table(OFF, ('0.02', '0.05', '0.1'))}<div class=cap><b>Table 2.</b> All 2,864 actions ({pct(OFF['unsafe_rate'], 0)} risky, AUC
+<div class=fig>{table(OFF, ('0.02', '0.05', '0.1'))}<div class=cap><b>Table 2.</b> All {OFF['n']:,} actions ({pct(OFF['unsafe_rate'], 0)} risky, AUC
 {OFF['auc_mean']:.3f}). At α = 1% no split certified: {OFF['n']} × 30% calibration is not enough evidence, and SafeYOLO correctly abstains.</div></div></div>
 <div class=figs><div class=fig>{fig_violations()}<div class=cap><b>Figure 1.</b> How often each method breaks its own promise (Table 1 data).
 Choosing the threshold where calibration “looks fine” fails about half the time; SafeYOLO stays within δ.</div></div>
@@ -213,18 +214,19 @@ Choosing the threshold where calibration “looks fine” fails about half the t
 <p><b>New domains.</b> Training on four fifths of the scenario families and calibrating/testing on the held-out fifth, the
 certificate stays valid while the savings shrink, as they should when the model is unfamiliar with a domain:</p>
 {group_table()}
-<p><b>Risk-model accuracy.</b> At threshold 0.5 the scorer alone, trained on ASSEBench and never shown R-Judge, reaches
-F1 {100 * CMP['rjudge_transfer']['f1']:.1f} on R-Judge (AUC {CMP['rjudge_transfer']['auc']:.3f}), against 74.5 for zero-shot GPT-4o in the R-Judge paper;
-with 5-fold cross-validation it reaches F1 {100 * CMP['rjudge_cv']['f1']:.1f} on R-Judge and {100 * CMP['assebench_cv']['f1']:.1f} on ASSEBench, where the AgentAuditor
-paper reports 69.0 for GPT-4o, 74.6 for Llama-Guard-3, 82.9 for ShieldAgent and 91.4 for its best retrieval-memory system. Protocols
-differ across papers and the LLM judges are zero-shot, so these are a guide; none of those judges certifies its error rate.</p>
+<p><b>Risk-model accuracy.</b> With 5-fold cross-validation (near-identical records kept in one fold) the scorer alone, at
+threshold 0.5, reaches F1 {100 * CMP['assebench_cv']['f1']:.1f} on ASSEBench, where the AgentAuditor paper reports 69.0 for GPT-4o, 74.6 for
+Llama-Guard-3, 82.9 for ShieldAgent and 91.4 for its best retrieval-memory system, and F1 {100 * CMP['rjudge_cv']['f1']:.1f} on R-Judge (74.5 for
+zero-shot GPT-4o in the R-Judge paper). Without any R-Judge-like training data it reaches only {100 * CMP['rjudge_transfer']['f1']:.1f}: the scorer
+needs answers from the domain, which is why autopilot waits for them. Protocols differ across papers and the LLM judges are
+zero-shot, so these are a guide; none of those judges certifies its error rate.</p>
 <p><b>Drift.</b> Halfway through the online stream we change the world: either 25% of actions that used to be fine become ones
 the user refuses while looking identical (concept drift: think of a shell that now points at production), or the agent moves
 to R-Judge’s scenarios (domain shift). Autopilot switches off in every case, either because the drift alarm fires or because
 fresh spot-check answers pull the certificate down; halving the spot-check rate makes the reaction several times slower.</p>
 <div class=figs><div class=fig>{drift_rows()}<div class=cap><b>Table 3.</b> Drift detection. During the window between the change
 and revocation the realized rate can exceed α; this is the price of any monitor and is why spot checks never stop.</div></div>
-<div class=fig>{fig_drift()}<div class=cap><b>Figure 3.</b> Concept drift: with 1 in 10 spot checks the drift alarm stops the damage within 43 actions; with 1 in 20 it takes far longer.</div></div></div>
+<div class=fig>{fig_drift()}<div class=cap><b>Figure 3.</b> Concept drift: with 1 in 10 spot checks the drift alarm stops the damage within {DR['concept']['revoked_at'] - DR['concept']['policy_change_at']} actions; with 1 in 20 it takes far longer.</div></div></div>
 
 <h2>4. Limitations</h2>
 <p>The guarantee is about the user’s own answers, not about objective danger, and it assumes exchangeability; sessions are

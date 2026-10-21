@@ -20,8 +20,8 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-bench = ["numpy>=1.24"]
-dev = ["numpy>=1.24", "pytest>=7", "ruff>=0.5"]
+bench = ["numpy>=1.24", "scikit-learn>=1.3"]
+dev = ["numpy>=1.24", "scikit-learn>=1.3", "pytest>=7", "ruff>=0.5"]
 
 [project.scripts]
 safeyolo = "safeyolo.cli:main"
