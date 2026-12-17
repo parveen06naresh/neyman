@@ -1,5 +1,10 @@
 # Neyman
 
+[![CI](https://github.com/parveen06naresh/neyman/actions/workflows/ci.yml/badge.svg)](https://github.com/parveen06naresh/neyman/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+[![Paper](https://img.shields.io/badge/paper-PDF-b31b1b)](docs/paper/neyman.pdf)
+
 **YOLO mode for AI agents, with a proof.**
 
 Your agent asks permission all day. You click yes almost every time. So you turn on YOLO mode, and
@@ -24,10 +29,14 @@ Other tools guess what is safe. Neyman measures it, tells you the error rate, an
 *Named after Jerzy Neyman, who invented the confidence interval in 1937. The guarantee at the heart
 of this tool, "at most α wrong, with 90% confidence", is his idea applied to your agent.*
 
+![neyman demo: 1,500 human-labeled agent actions, autopilot earns trust live](docs/demo.gif)
+
+*`neyman demo`, recorded by `scripts/make_demo_gif.py`.*
+
 ## Try it in 60 seconds
 
 ```bash
-pip install git+https://github.com/parveen06naresh/neyman   # Python 3.9+, zero dependencies
+pip install git+https://github.com/parveen06naresh/neyman   # Python 3.10+, zero dependencies
 neyman demo           # watch it earn autopilot on real human-labeled agent actions (~20 s)
 neyman install        # add it to Claude Code (hooks; nothing is forked or proxied)
 neyman learn          # optional: warm up from your past Claude Code sessions

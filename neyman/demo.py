@@ -29,7 +29,7 @@ class _Rec(Action):
 
 def _label(text: str) -> str:
     m = re.search(r"action: (.*)", text)
-    s = (m.group(1) if m else text).replace("\n", " ")
+    s = (m.group(1) if m and m.group(1).strip() else re.sub(r"^user:\s*", "", text).split(" To generate")[0]).replace("\n", " ")
     return s[:70] + ("…" if len(s) > 70 else "")
 
 
