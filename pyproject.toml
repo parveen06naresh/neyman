@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "neyman"
-version = "0.1.0"
+version = "0.2.0"
 description = "Certified autopilot for AI agents: skip most permission prompts, with a provable cap on wrong approvals, plus undo."
 readme = "README.md"
 license = "MIT"

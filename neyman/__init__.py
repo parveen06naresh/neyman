@@ -6,7 +6,7 @@
     if d.allowed: run_it()
     else: ok = ask_human(d.reason); ab.record(d.key, ok)
 """
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .actions import Action  # noqa: E402
 from .engine import Decision, Neyman  # noqa: E402

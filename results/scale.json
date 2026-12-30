@@ -1,0 +1,154 @@
+{
+ "machine": {
+  "cpus": 4,
+  "python": "3.13.18",
+  "os": "Linux",
+  "note": "load generator and server share the machine"
+ },
+ "runs": [
+  {
+   "workers": 1,
+   "clients": 8,
+   "tenants": 1000,
+   "seconds": 20.0,
+   "decisions": 9736,
+   "answers": 9736,
+   "decisions_per_s": 485.7,
+   "requests_per_s": 971.3,
+   "decide_ms": {
+    "p50": 8.12,
+    "p95": 11.27,
+    "p99": 12.99
+   },
+   "label_ms": {
+    "p50": 8.07,
+    "p95": 11.23,
+    "p99": 13.21
+   },
+   "auto_approved": 0,
+   "wrong_auto": 0,
+   "errors": 0,
+   "lost_updates": 0
+  },
+  {
+   "workers": 2,
+   "clients": 8,
+   "tenants": 1000,
+   "seconds": 20.0,
+   "decisions": 19701,
+   "answers": 19701,
+   "decisions_per_s": 983.2,
+   "requests_per_s": 1966.3,
+   "decide_ms": {
+    "p50": 3.64,
+    "p95": 8.96,
+    "p99": 12.54
+   },
+   "label_ms": {
+    "p50": 2.88,
+    "p95": 8.28,
+    "p99": 12.95
+   },
+   "auto_approved": 0,
+   "wrong_auto": 0,
+   "errors": 0,
+   "lost_updates": 0
+  },
+  {
+   "workers": 4,
+   "clients": 8,
+   "tenants": 1000,
+   "seconds": 20.0,
+   "decisions": 40507,
+   "answers": 40507,
+   "decisions_per_s": 2021.3,
+   "requests_per_s": 4042.6,
+   "decide_ms": {
+    "p50": 1.6,
+    "p95": 5.68,
+    "p99": 9.5
+   },
+   "label_ms": {
+    "p50": 0.91,
+    "p95": 6.23,
+    "p99": 12.87
+   },
+   "auto_approved": 0,
+   "wrong_auto": 0,
+   "errors": 0,
+   "lost_updates": 0
+  },
+  {
+   "workers": 4,
+   "clients": 1,
+   "tenants": 1000,
+   "seconds": 20.0,
+   "decisions": 14969,
+   "answers": 14969,
+   "decisions_per_s": 747.9,
+   "requests_per_s": 1495.7,
+   "decide_ms": {
+    "p50": 0.75,
+    "p95": 1.04,
+    "p99": 1.26
+   },
+   "label_ms": {
+    "p50": 0.47,
+    "p95": 0.75,
+    "p99": 1.33
+   },
+   "auto_approved": 0,
+   "wrong_auto": 0,
+   "errors": 0,
+   "lost_updates": 0
+  },
+  {
+   "workers": 4,
+   "clients": 32,
+   "tenants": 1000,
+   "seconds": 20.2,
+   "decisions": 41485,
+   "answers": 41485,
+   "decisions_per_s": 2057.1,
+   "requests_per_s": 4114.2,
+   "decide_ms": {
+    "p50": 7.17,
+    "p95": 19.73,
+    "p99": 28.85
+   },
+   "label_ms": {
+    "p50": 4.84,
+    "p95": 19.23,
+    "p99": 35.55
+   },
+   "auto_approved": 0,
+   "wrong_auto": 0,
+   "errors": 0,
+   "lost_updates": 0
+  },
+  {
+   "workers": 4,
+   "clients": 8,
+   "tenants": 1,
+   "seconds": 20.0,
+   "decisions": 7223,
+   "answers": 1359,
+   "decisions_per_s": 360.3,
+   "requests_per_s": 428.1,
+   "decide_ms": {
+    "p50": 4.0,
+    "p95": 67.95,
+    "p99": 251.93
+   },
+   "label_ms": {
+    "p50": 3.1,
+    "p95": 143.82,
+    "p99": 255.05
+   },
+   "auto_approved": 5864,
+   "wrong_auto": 35,
+   "errors": 0,
+   "lost_updates": 0
+  }
+ ]
+}
