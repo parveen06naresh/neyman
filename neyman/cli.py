@@ -172,6 +172,11 @@ def cmd_demo(a) -> int:
     return run(fast=a.fast, n=a.n, alpha=a.alpha)
 
 
+def cmd_serve(a) -> int:
+    from .serve import serve
+    return serve(a.host, a.port, a.workers)
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="neyman", description="Certified autopilot for AI agents.")
     p.add_argument("--version", action="version", version=__version__)
@@ -208,6 +213,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--fast", action="store_true")
     s.add_argument("-n", type=int, default=1500)
     s.add_argument("--alpha", type=float, default=0.05)
+    s = sub.add_parser("serve", help="HTTP service for many agents, one certificate per person or project")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8377)
+    s.add_argument("--workers", type=int, default=1)
     sub.add_parser("hook", help="(internal) Claude Code hook entry point")
     a = p.parse_args(argv)
     if a.cmd == "hook":
@@ -215,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         return main_hook()
     table = {"install": cmd_install, "uninstall": cmd_uninstall, "status": cmd_status, "dial": cmd_dial,
              "explain": cmd_explain, "undo": cmd_undo, "log": cmd_log, "learn": cmd_learn, "check": cmd_check,
-             "label": cmd_label, "demo": cmd_demo, "pause": lambda a: cmd_pause(a, False), "resume": lambda a: cmd_pause(a, True)}
+             "label": cmd_label, "demo": cmd_demo, "serve": cmd_serve, "pause": lambda a: cmd_pause(a, False), "resume": lambda a: cmd_pause(a, True)}
     if a.cmd not in table:
         p.print_help()
         return 0

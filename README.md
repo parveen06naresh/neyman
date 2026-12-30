@@ -271,10 +271,46 @@ else:
 or from a shell: `echo '{"tool":"Bash","input":{"command":"npm test"}}' | neyman check`, then
 `neyman label <key> yes|no`. Native adapters for more agents are the top roadmap item; PRs welcome.
 
+## One Neyman for a whole team
+
+`neyman serve` runs the same engine as an HTTP service, so any agent in any language can use it. Each
+person or project is a tenant with their own answers, model, certificate and drift guard.
+
+```bash
+export NEYMAN_TOKEN=...  NEYMAN_ADMIN_TOKEN=...   # agents get the first, people who answer get the second
+neyman serve --workers 4
+
+curl -H "Authorization: Bearer $NEYMAN_TOKEN" localhost:8377/v1/ana/decide \
+  -d '{"tool":"Bash","input":{"command":"npm test"},"cwd":"/work/app"}'
+# {"decision":"ask","key":"...","mode":"learning",...}   then a person answers:
+curl -H "Authorization: Bearer $NEYMAN_ADMIN_TOKEN" localhost:8377/v1/ana/label -d '{"key":"...","approved":true}'
+```
+
+* **It fails closed.** A bad request, a lock timeout or a crash never returns "allow".
+* **An agent can't answer its own prompts.** `label` and `dial` need the admin token, and Neyman
+  refuses to listen beyond your machine until both tokens are set. There is no TLS: put it behind a proxy.
+* **Workers share nothing but the disk.** State is versioned under a per-tenant file lock, so any worker
+  can serve any tenant without using a stale certificate. All workers must be on one machine.
+
+Load test (`python scripts/scale.py`, [`results/scale.json`](results/scale.json)): 1,000 tenants starting
+cold, a human answer after every prompt, server and load generator sharing one 4-vCPU cloud VM.
+
+| Workers | Clients | Decisions/s | HTTP requests/s | Decide p50 | Decide p99 | Lost or failed updates |
+|---|---|---|---|---|---|---|
+| 1 | 8 | 486 | 971 | 8.1 ms | 13.0 ms | 0 |
+| 2 | 8 | 983 | 1,966 | 3.6 ms | 12.5 ms | 0 |
+| **4** | **8** | **2,021** | **4,043** | **1.6 ms** | **9.5 ms** | **0** |
+| 4 | 32 | 2,057 | 4,114 | 7.2 ms | 28.9 ms | 0 |
+| 4 (one shared tenant) | 8 | 360 | 428 | 4.0 ms | 252 ms | 0 |
+
+"Lost" compares every response the clients saw with the counts, answers and log on disk. The last row is
+the worst case: one tenant's requests run one at a time, and its p99 is the wait while the model is refit
+(every 20 answers). `undo` works on the machine where files live, so it is not part of the service.
+
 ## Privacy
 
 Everything stays in `~/.neyman` on your machine: your answers, your model, your snapshots. No
-network calls, no telemetry. `neyman uninstall` removes the hooks; delete the folder to forget.
+network calls, no telemetry (`neyman serve` listens on this machine unless you say otherwise). `neyman uninstall` removes the hooks; delete the folder to forget.
 
 ## Reproduce
 
@@ -283,6 +319,7 @@ pip install -e ".[dev]"
 bash scripts/fetch_data.sh        # ASSEBench + R-Judge (public, ~60 MB)
 python scripts/bench.py           # every number above, ~10 minutes on a laptop
 python scripts/compare.py         # the accuracy-vs-LLM-judges table, ~30 seconds
+python scripts/scale.py           # the `neyman serve` load test, ~2 minutes
 python scripts/build_assets.py    # retrain the shipped models
 pytest -q
 ```
